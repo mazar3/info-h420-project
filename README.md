@@ -1,0 +1,52 @@
+# INFO-H420 — Project on Responsible AI
+
+Group project for INFO-H420 (ULB). We study a classifier that predicts whether someone earns more than 50K on the UCI Adult dataset, and look at its sustainability, fairness, privacy and explainability.
+
+## Setup
+
+Use Python 3.12.
+
+```sh
+git clone https://github.com/mazar3/info-h420-project.git
+cd info-h420-project
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python notebooks/common.py         # quick check, prints the test accuracy
+```
+
+Then open the notebooks with `jupyter lab` or VS Code, using the `.venv` kernel.
+
+## Shared base
+
+`notebooks/common.py` gives every part the same data, split, classifier and privacy mechanism, so the parts can be done in parallel:
+
+```python
+from common import load_data, split, X_y, make_classifier, privatize, TARGET
+
+data = load_data()                    # cleaned data, Age binarized (<=35 Younger, >35 Older)
+train, val, test = split(data)        # fixed 70/15/15 split
+model = make_classifier().fit(*X_y(train))          # "the classifier"
+
+private = privatize(data, epsilon=1.0)              # Age and Sex after randomized response
+p_train, p_val, p_test = split(private)             # same rows as the original split
+private_model = make_classifier().fit(*X_y(p_train))  # "the private classifier"
+real_values = data.loc[p_test.index]                # real Age/Sex, for the auditor
+```
+
+If you need to change `common.py`, tell the group first: every part depends on it.
+
+## Parts
+
+One notebook per section in `notebooks/`, named after the section (`3_fairness.ipynb`, …). Only edit your own notebooks.
+
+| Part | Sections | Owner |
+|---|---|---|
+| A | 1 Classification, 2 Sustainability | |
+| B | 3 Fairness, 5 Privacy and fairness | |
+| C | 4 Privacy, 8 Free exploration | |
+| D | 6 Explainability, 7 Explainability and LLMs | |
+
+## Data
+
+`data/adult.data`: Becker, B. & Kohavi, R. (1996). *Adult* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20 — CC BY 4.0.
