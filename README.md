@@ -51,6 +51,10 @@ One notebook per section in `notebooks/`, named after the section (`3_fairness.i
 | 7 | Explainability and LLMs |
 | 8 | Free exploration |
 
+## Report
+
+The LaTeX report is in `report/`, with one file per section in `report/content/chapters/`. Put figures in `report/figures/`. To build the PDF, run `latexmk` inside `report/` (needs a TeX distribution with biber).
+
 ## Data
 
 `data/adult.data`: Becker, B. & Kohavi, R. (1996). *Adult* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20 — CC BY 4.0.

@@ -1,0 +1,461 @@
+% ╔═══════════════════════════════════════════════════════════════════════════╗
+% ║                     UNIVERSAL ACADEMIC REPORT TEMPLATE                    ║
+% ║                           BRUFACE • ULB • UMONS                           ║
+% ╚═══════════════════════════════════════════════════════════════════════════╝
+%
+% Author: Maximilien Zarioh (2025)
+% ═════════════════════════════════════════════════════════════════════════════
+%                              SCHOOL SELECTION
+% ═════════════════════════════════════════════════════════════════════════════
+
+\newcommand{\school}{BRUFACE}  % <<< BRUFACE or ULB or UMONS
+
+% ═════════════════════════════════════════════════════════════════════════════
+%                             DOCUMENT VARIABLES
+% ═════════════════════════════════════════════════════════════════════════════
+
+% Course Information
+\newcommand{\coursecode}{INFO-H420}
+\newcommand{\coursetitle}{Process Modeling, Data Pipelines, and Responsible AI}
+
+% Document Title
+\newcommand{\doctitle}{Project on Responsible AI}
+\newcommand{\docsubtitle}{Studying an income classifier on the Adult dataset}
+
+% Title font size: \Huge by default. A smaller size, such as
+% \fontsize{24}{29}\selectfont, keeps a long title on one line.
+\newcommand{\doctitlesize}{\Huge}
+
+% Group or team name, shown in italics above the authors (leave empty if none)
+\newcommand{\docgroup}{Group P13}
+
+% Authors (use \\ for multiple authors)
+\newcommand{\docauthors}{%
+	Maximilien Zarioh \\
+	Alvaro Dominguez Cela \\
+	Quang Huy Nguyen \\
+	Franklin Tadmon-Yaya%
+}
+
+% Supervisor(s) (use \\ for multiple supervisors)
+\newcommand{\docsupervisors}{%
+	Prof. Dimitris Sacharidis%
+}
+
+% ═════════════════════════════════════════════════════════════════════════════
+%                ⚠️ DO NOT MODIFY ANYTHING BELOW THIS LINE
+% ═════════════════════════════════════════════════════════════════════════════
+
+\documentclass[a4paper,12pt]{report}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                          CONDITIONAL DEFINITIONS
+% ─────────────────────────────────────────────────────────────────────────────
+
+\usepackage{ifthen}
+\usepackage{etoolbox}
+
+% Create boolean flags for each school
+\newbool{isBRUFACE}
+\newbool{isULB}
+\newbool{isUMONS}
+\newbool{isEnglish}
+\newbool{hasSceau}
+
+% Set flags based on school selection
+\ifthenelse{\equal{\school}{BRUFACE}}{%
+	\booltrue{isBRUFACE}
+	\booltrue{isEnglish}
+	\booltrue{hasSceau}
+}{}
+
+\ifthenelse{\equal{\school}{ULB}}{%
+	\booltrue{isULB}
+	\booltrue{isEnglish}
+	\booltrue{hasSceau}
+}{}
+
+\ifthenelse{\equal{\school}{UMONS}}{%
+	\booltrue{isUMONS}
+	\boolfalse{isEnglish}
+	\boolfalse{hasSceau}
+}{}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                             LANGUAGE SETTINGS
+% ─────────────────────────────────────────────────────────────────────────────
+
+\ifbool{isEnglish}{%
+	\usepackage[english]{babel}
+}{%
+	\usepackage[french]{babel}
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                             BIBLIOGRAPHY SETUP
+% ─────────────────────────────────────────────────────────────────────────────
+
+\usepackage[backend=biber, style=ieee, defernumbers=true]{biblatex}
+\addbibresource{data/references.bib}
+
+% URLs in the bibliography: no stretched spaces inside an address, and line
+% breaks allowed after any character when a long address does not fit.
+\biburlbigskip=0mu\relax
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                                PACKAGES
+% ─────────────────────────────────────────────────────────────────────────────
+
+% Layout
+\usepackage{geometry}
+\geometry{hmargin=2.5cm, vmargin=3cm}
+
+% Graphics & Colors
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[pages=some]{background}
+\usepackage{tcolorbox, soul}
+
+% Typography
+\usepackage{lmodern}
+\usepackage{textcomp}
+
+% Math
+\usepackage{amsmath, amssymb}
+
+% Tables & Figures
+\usepackage{booktabs}
+\usepackage{array, tabularx, float, makecell, ragged2e}
+\usepackage{subcaption}
+\usepackage{caption}
+
+% Lists
+\usepackage{enumitem}
+
+% Code Listings
+\usepackage{listings}
+
+% Hyperlinks
+\usepackage{hyperref}
+% PDF author field: the authors of \docauthors, separated by commas
+\ExplSyntaxOn
+\tl_set:No \l_tmpa_tl { \docauthors }
+\regex_replace_all:nnN { \s* \c{\\} \s* } { ,\ } \l_tmpa_tl
+\cs_new:Npx \pdfauthors { \exp_not:V \l_tmpa_tl }
+\ExplSyntaxOff
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	filecolor=magenta,
+	urlcolor=blue,
+	citecolor=blue,
+	pdftitle={\doctitle},
+	pdfauthor={\pdfauthors},
+}
+
+% Calendar (for date calculations)
+\usepackage{pgfcalendar}
+
+% Fancy Chapter Style (Bjornstrup)
+\usepackage[Bjornstrup]{fncychap}
+% Bjornstrup lets the chapter number stick out 10pt to the right on purpose.
+% Silence the resulting "Overfull \hbox (10.0pt too wide)" in chapter headings only.
+\pretocmd{\DOCH}{\hfuzz=10.5pt\relax}{}{}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                             CUSTOM SETTINGS
+% ─────────────────────────────────────────────────────────────────────────────
+
+% Table settings
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{C}{>{\Centering\arraybackslash}X}
+
+% Code listing style
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+\lstdefinestyle{custom}{
+	backgroundcolor=\color{gray!10},
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	frame=single,
+	numbers=left,
+	numberstyle=\tiny,
+	keywordstyle=\color{blue},
+	commentstyle=\color{gray!70},
+	stringstyle=\color{orange},
+	tabsize=2,
+	captionpos=b
+}
+\lstset{style=custom}
+
+
+% Prints one part of the bibliography only if the document has entries of
+% this type (avoids the "Empty bibliography" warnings for unused types).
+\makeatletter
+\newcommand{\printbibtype}[2]{%
+	\ifcsundef{blx@type@\the\c@refsection @#1}{}%
+		{\printbibliography[heading=subbibliography, type=#1, title={#2}]}%
+}
+\makeatother
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                         ACADEMIC YEAR CALCULATION
+% ─────────────────────────────────────────────────────────────────────────────
+
+\newcommand{\academicyear}{%
+	\ifnum\month<9
+	\number\numexpr\year-1\relax--\number\year
+	\else
+	\number\year--\number\numexpr\year+1\relax
+	\fi
+}
+
+% Language-dependent "Academic Year" label
+\ifbool{isEnglish}{%
+	\newcommand{\academicyearlabel}{Academic Year}
+}{%
+	\newcommand{\academicyearlabel}{Année académique}
+}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                           BACKGROUND SCEAU SETUP
+% ─────────────────────────────────────────────────────────────────────────────
+
+\ifbool{hasSceau}{%
+	\backgroundsetup{
+		scale=1,
+		color=black,
+		opacity=0.05,
+		angle=15,
+		position={13cm,-23cm},
+		contents={%
+			\includegraphics[height=15cm,width=15cm,keepaspectratio]{data/assets/sceau_ulb.jpg}
+		}%
+	}
+}{}
+
+% ─────────────────────────────────────────────────────────────────────────────
+%                          TITLE PAGE CONFIGURATION
+% ─────────────────────────────────────────────────────────────────────────────
+
+% School-specific logo paths
+\ifbool{isBRUFACE}{%
+	\newcommand{\logoconfig}{%
+		\begin{minipage}[c]{0.3\textwidth}
+			\raggedright
+			\includegraphics[height=1.5cm]{data/assets/logo_ulb.png}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[c]{0.3\textwidth}
+			\centering
+			\includegraphics[height=1.5cm]{data/assets/logo_bruface.png}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[c]{0.3\textwidth}
+			\raggedleft
+			\includegraphics[height=1.5cm]{data/assets/logo_vub.png}
+		\end{minipage}%
+	}
+	\newcommand{\schoolname}{Brussels Faculty of Engineering}
+	\newcommand{\facultyname}{}
+}{}
+
+\ifbool{isULB}{%
+	\newcommand{\logoconfig}{%
+		\begin{minipage}[c]{0.48\textwidth}
+			\raggedright
+			\includegraphics[height=1.8cm]{data/assets/logo_ulb.png}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[c]{0.48\textwidth}
+			\raggedleft
+			\includegraphics[height=1.8cm]{data/assets/logo_epb.png}
+		\end{minipage}%
+	}
+	\newcommand{\schoolname}{Université Libre de Bruxelles}
+	\newcommand{\facultyname}{École Polytechnique de Bruxelles}
+}{}
+
+\ifbool{isUMONS}{%
+	\newcommand{\logoconfig}{%
+		\begin{minipage}[c]{0.48\textwidth}
+			\raggedright
+			\includegraphics[height=1.8cm]{data/assets/logo_umons.png}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[c]{0.48\textwidth}
+			\raggedleft
+			\includegraphics[height=1.8cm]{data/assets/logo_fpms.png}
+		\end{minipage}%
+	}
+	\newcommand{\schoolname}{Université de Mons}
+	\newcommand{\facultyname}{Faculté Polytechnique de Mons}
+}{}
+
+% Language-dependent labels
+\ifbool{isEnglish}{%
+	\newcommand{\authorlabel}{Written by}
+	\newcommand{\supervisorlabel}{Supervised by}
+	\newcommand{\bibliographytitle}{Bibliography}
+	\newcommand{\bibarticles}{Journal Articles}
+	\newcommand{\bibbooks}{Books}
+	\newcommand{\bibbooklets}{Booklets}
+	\newcommand{\bibinbook}{Book Chapters}
+	\newcommand{\bibincollection}{Articles in a Collection}
+	\newcommand{\bibinproceedings}{Conference Proceedings}
+	\newcommand{\bibmanual}{Manuals}
+	\newcommand{\bibmastersthesis}{Master's Theses}
+	\newcommand{\bibphdthesis}{PhD Theses}
+	\newcommand{\bibproceedings}{Conference Proceedings (Book of Proceedings)}
+	\newcommand{\bibreport}{Reports}
+	\newcommand{\bibunpublished}{Unpublished Manuscripts}
+	\newcommand{\bibmisc}{Miscellaneous References}
+	\newcommand{\bibonline}{Web Pages}
+	\newcommand{\bibpatent}{Patents}
+	\newcommand{\bibstandard}{Standards}
+}{%
+	\newcommand{\authorlabel}{Rédigé par}
+	\newcommand{\supervisorlabel}{Sous la direction de}
+	\newcommand{\bibliographytitle}{Bibliographie}
+	\newcommand{\bibarticles}{Articles de revues}
+	\newcommand{\bibbooks}{Livres}
+	\newcommand{\bibbooklets}{Livrets}
+	\newcommand{\bibinbook}{Chapitres de livres}
+	\newcommand{\bibincollection}{Articles dans une collection}
+	\newcommand{\bibinproceedings}{Actes de conférences}
+	\newcommand{\bibmanual}{Manuels}
+	\newcommand{\bibmastersthesis}{Mémoires de Master}
+	\newcommand{\bibphdthesis}{Thèses de doctorat}
+	\newcommand{\bibproceedings}{Actes de conférences (livre des actes)}
+	\newcommand{\bibreport}{Rapports}
+	\newcommand{\bibunpublished}{Manuscrits non publiés}
+	\newcommand{\bibmisc}{Références diverses}
+	\newcommand{\bibonline}{Pages Web}
+	\newcommand{\bibpatent}{Brevets}
+	\newcommand{\bibstandard}{Normes}
+}
+
+% ═════════════════════════════════════════════════════════════════════════════
+%                             DOCUMENT BEGINS HERE
+% ═════════════════════════════════════════════════════════════════════════════
+
+\begin{document}
+	
+	% ─────────────────────────────────────────────────────────────────────────
+	%                              TITLE PAGE
+	% ─────────────────────────────────────────────────────────────────────────
+	
+	% The title page and the table of contents both have page number 1:
+	% no hyperlink anchor for the title page, to avoid a duplicate anchor.
+	\hypersetup{pageanchor=false}
+	\begin{titlepage}
+		\ifbool{hasSceau}{\BgThispage}{}
+		
+		\begin{center}
+			% ─── LOGOS ───────────────────────────────────────────────────────
+			\logoconfig
+			\vspace{3cm}
+			
+			% ─── COURSE CODE ─────────────────────────────────────────────────
+			{\Large\textsc{\coursecode}}
+			\vspace{0.3cm}
+			
+			% ─── COURSE TITLE ────────────────────────────────────────────────
+			{\LARGE\textbf{\coursetitle}}
+			\vspace{1.5cm}
+			
+			% ─── DOCUMENT TITLE ──────────────────────────────────────────────
+			% Upper double horizontal rule
+            \par\nointerlineskip
+            \hrule height 1.6pt
+            \vskip 3pt
+            \hrule height 0.4pt
+            
+            % Title
+            \vspace{0.35cm}
+            {\doctitlesize\bfseries\doctitle\par}
+            
+            % Subtitle
+            \vspace{0.4cm}
+            {\Large\textit{\docsubtitle}\par}
+            \vspace{0.35cm}
+            
+            % Lower double horizontal rule
+            \par\nointerlineskip
+            \hrule height 0.4pt
+            \vskip 3pt
+            \hrule height 1.6pt
+            
+            \vspace{1.5cm}
+			
+			% ─── AUTHORS AND SUPERVISORS ─────────────────────────────────────
+			\begin{minipage}[t]{0.45\textwidth}
+				\begin{flushleft}
+					\large
+					\textbf{\authorlabel}\\[0.3cm]
+					\ifdefempty{\docgroup}{}{\textit{\docgroup}\\[0.3cm]}%
+					\docauthors
+				\end{flushleft}
+			\end{minipage}%
+			\hfill
+			\begin{minipage}[t]{0.45\textwidth}
+				\begin{flushright}
+					\large
+					\textbf{\supervisorlabel}\\[0.3cm]
+					\docsupervisors
+				\end{flushright}
+			\end{minipage}
+			
+			\vfill
+			
+			% ─── ACADEMIC YEAR ───────────────────────────────────────────────
+			{\large\textsc{\academicyearlabel{} \academicyear}}
+			
+		\end{center}
+	\end{titlepage}
+	\hypersetup{pageanchor=true}
+	
+	% ─────────────────────────────────────────────────────────────────────────
+	%                          TABLE OF CONTENTS
+	% ─────────────────────────────────────────────────────────────────────────
+	
+	\tableofcontents
+	\newpage
+	
+	% ─────────────────────────────────────────────────────────────────────────
+	%                               CONTENT
+	% ─────────────────────────────────────────────────────────────────────────
+	
+	\input{content/content.tex}
+	
+	% ─────────────────────────────────────────────────────────────────────────
+	%                             BIBLIOGRAPHY
+	% ─────────────────────────────────────────────────────────────────────────
+	
+	\cleardoublepage
+	\chapter*{\bibliographytitle}
+	\addcontentsline{toc}{chapter}{\bibliographytitle}
+	\printbibtype{article}{\bibarticles}
+	\printbibtype{book}{\bibbooks}
+	\printbibtype{booklet}{\bibbooklets}
+	\printbibtype{inbook}{\bibinbook}
+	\printbibtype{incollection}{\bibincollection}
+	\printbibtype{inproceedings}{\bibinproceedings}
+	\printbibtype{manual}{\bibmanual}
+	\printbibtype{mastersthesis}{\bibmastersthesis}
+	\printbibtype{phdthesis}{\bibphdthesis}
+	\printbibtype{proceedings}{\bibproceedings}
+	\printbibtype{report}{\bibreport}
+	\printbibtype{unpublished}{\bibunpublished}
+	\printbibtype{misc}{\bibmisc}
+	\printbibtype{online}{\bibonline}
+	\printbibtype{patent}{\bibpatent}
+	\printbibtype{standard}{\bibstandard}
+	
+\end{document}
