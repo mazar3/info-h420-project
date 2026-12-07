@@ -17,6 +17,8 @@ python notebooks/common.py         # quick check, prints the test accuracy
 
 Then open the notebooks with `jupyter lab` or VS Code, using the `.venv` kernel.
 
+Section 2 also runs the Green Software Foundation Impact Framework with `npx -p @grnsft/if@1.1.1 if-run`, so it needs Node.js.
+
 ## Shared base
 
 `notebooks/common.py` gives every part the same data, split, classifier and privacy mechanism, so the parts can be done in parallel:
