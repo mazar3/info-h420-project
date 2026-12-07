@@ -1,21 +1,19 @@
 \chapter{Privacy}
 
-We apply \textbf{local differential privacy} (LDP) to Age and Sex in the Adult dataset~\cite{becker1996_adult}. After the preprocessing in Chapter~1, Age is \texttt{Younger} ($\leq 35$) or \texttt{Older} ($>35$), and Sex is \texttt{Female} or \texttt{Male}. We use all 30,162 cleaned rows for the counts. The experiment is in \texttt{notebooks/\allowbreak 4\_privacy.ipynb}.
+We apply \textbf{local differential privacy} (LDP) to Age and Sex. We use all 30,162 cleaned rows for the counts and the Chapter~1 split for classification. The experiment is in \texttt{notebooks/4\_privacy.ipynb}.
 
 \section{Randomized response}
 
-Each person randomizes each of the two answers before reporting it. We simulate this on the public data with \texttt{privatize()} from \texttt{common.py}. As in the practice session, binary \emph{randomized response}~\cite{warner1965_randomized_response} keeps the real category with probability $p=e^\varepsilon/(1+e^\varepsilon)$ and reports the other with probability $1-p$. For a given output, the largest likelihood ratio between two real categories is $p/(1-p)=e^\varepsilon$. This gives $\varepsilon$-LDP per answer. By sequential composition~\cite{dwork2014_foundations}, one pair of answers from the same person costs $2\varepsilon$ in total, so the budget is 2 at the default $\varepsilon=1$. At this setting each answer changes with probability 0.269.
-
-The guarantee covers the two answers with the other columns held fixed. Those columns, including the income label, can still carry information about Age and Sex. All seeds and budgets are separate simulations. Collecting several fresh pairs from one person would add their budgets. Computing counts or fitting a model from the same randomized reports and fixed other inputs is post-processing.
+Using \texttt{privatize()} from \texttt{common.py}, each person independently keeps each binary answer with probability $p=e^\varepsilon/(1+e^\varepsilon)$ and flips it otherwise~\cite{warner1965_randomized_response}. The maximum likelihood ratio is $p/(1-p)=e^\varepsilon$, which gives $\varepsilon$-LDP per answer. Sequential composition gives a budget of $2\varepsilon$ per person, or 2 at the default $\varepsilon=1$~\cite{dwork2014_foundations}. The guarantee holds with the other columns fixed. Those columns can still reveal information about Age or Sex. The draws are separate simulations.
 
 \section{Estimating the cross-tabulation}
 
-Order the cells as Younger/Female, Younger/Male, Older/Female, Older/Male. For one attribute the probability of reporting $y$ given real category $x$ is $P_{xy}$, with $p$ on the diagonal and $1-p$ elsewhere. The two draws are independent given the real values, so the joint transition matrix is $M=P_{\mathrm{Age}}\otimes P_{\mathrm{Sex}}=P\otimes P$. With real counts $c$ and reported counts $r$ as column vectors, $\mathbb{E}[r]=M^\top c$. We solve $M^\top\hat{c}=r$ using the reported counts. For $\varepsilon>0$, $M$ is invertible, so $\mathbb{E}[\hat{c}]=c$. This extends the unbiased estimator for one attribute from the practice session.
+Let $P$ have diagonal $p$ and off-diagonal $1-p$, with rows for true values and columns for reported values. Independence of the two answers given their true values gives the joint transition matrix $M=P_{\mathrm{Age}}\otimes P_{\mathrm{Sex}}$. For true and reported count vectors $c$ and $r$, $\mathbb{E}[r]=M^\top c$. We solve $M^\top\hat{c}=r$ to obtain unbiased estimates when $\varepsilon>0$.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 	\centering
 	\small
-	\caption{Real, reported and estimated Age $\times$ Sex counts at $\varepsilon=1$, seed 1234. Absolute and relative errors compare the estimate with the real count.}
+	\caption{Age $\times$ Sex counts and estimation errors at $\varepsilon=1$, seed 1234.}
 	\label{tab:4_counts}
 	\begin{tabular}{lrrrrr}
 		\toprule
@@ -29,35 +27,33 @@ Order the cells as Younger/Female, Younger/Male, Older/Female, Older/Male. For o
 	\end{tabular}
 \end{table}
 
-The reported counts in Table~\ref{tab:4_counts} overrepresent both Female groups and underrepresent both Male groups in this draw. We use 50 draws per $\varepsilon$ to measure absolute and relative errors by cell. At $\varepsilon=1$, the mean relative error over cells and draws falls from 21.09\% for the reported counts to 2.78\% after debiasing, with a mean absolute error of 185 people. At $\varepsilon=0.1$, the reports are nearly independent of the real pair and the inversion amplifies noise. The mean relative error of the estimates reaches 187.44\%. About 33.5\% of the estimates are negative at this budget. We use the estimates at full precision for the error analysis and keep negative values to preserve unbiasedness.
+Table~\ref{tab:4_counts} shows one draw. Over 50 draws per budget, debiasing at $\varepsilon=1$ lowers the mean relative error from 21.09\% to 2.78\% and leaves a mean absolute error of 185 people. At $\varepsilon=0.1$, inversion amplifies noise and the relative error reaches 187.44\%. We retain negative estimates to preserve unbiasedness.
 
 \section{The private classifier}
 
-We use the same stratified 70/15/15 split and classifier pipeline as in Chapter~1. Because the row indices and labels are preserved, the real and private splits contain the same people. We train on randomized Age and Sex, with the original other features and labels. For the primary evaluation, we use the private test set, because at inference time the collector receives randomized Age and Sex as well. The reference classifier uses real features on the same 4,525 test people. At $\varepsilon=1$ and seed 1234 we obtain \emph{the private classifier} for the following chapters.
+We train the same pipeline on randomized Age and Sex with all other inputs and labels fixed. The primary evaluation uses noisy test features because this is what the collector receives at inference. The reference uses real features on the same 4,525 test rows. The fit at $\varepsilon=1$ and seed 1234 defines \emph{the private classifier} for the following chapters.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 	\centering
 	\small
-	\caption{Test scores on the same rows and labels. Private training uses $\varepsilon=1$ and seed 1234.}
+	\caption{Test scores on the same rows. The private model was trained at $\varepsilon=1$.}
 	\label{tab:4_performance}
-	\begin{tabular}{llrrrr}
+	\begin{tabular}{llrrr}
 		\toprule
-		Model & Test inputs & Accuracy & Bal.\ acc. & F1 & ROC AUC \\
+		Model & Test inputs & Accuracy & F1 & ROC AUC \\
 		\midrule
-		Classifier & Real & 0.8736 & 0.8027 & 0.7226 & 0.9291 \\
-		Private classifier & Private & 0.8672 & 0.7934 & 0.7078 & 0.9213 \\
-		Private classifier & Real & 0.8692 & 0.7983 & 0.7143 & 0.9243 \\
+		Classifier & Real & 0.8736 & 0.7226 & 0.9291 \\
+		Private classifier & Private & 0.8672 & 0.7078 & 0.9213 \\
+		Private classifier & Real & 0.8692 & 0.7143 & 0.9243 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-In the default run, privacy costs 0.64 percentage points of accuracy and 0.78 points of ROC AUC (Table~\ref{tab:4_performance}). The row with the real test features shows what happens when the private classifier receives clean inputs at inference.
+In the default run, the private classifier on noisy inputs scores 0.64 points lower in accuracy and 0.78 points lower in ROC AUC than the reference (Table~\ref{tab:4_performance}). Across budgets, model scores change less than count estimates (Figure~\ref{fig:4_privacy_utility}). The classifier can also use predictors such as Education and Occupation.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
-	\includegraphics[width=\textwidth]{figures/4_privacy_utility.pdf}
-	\caption{Left: mean relative count error, averaged equally over four cells and 50 draws. Right: test score differences from the Chapter~1 classifier, in percentage points, shown as mean $\pm$ one standard deviation over five draws. Both panels use the budget per attribute.}
+	\includegraphics[width=0.87\textwidth]{figures/4_privacy_utility.pdf}
+	\caption{Mean relative count error over 50 draws (left) and changes in test scores in percentage points over five draws, mean $\pm$ standard deviation (right). The budget is per attribute.}
 	\label{fig:4_privacy_utility}
 \end{figure}
-
-Figure~\ref{fig:4_privacy_utility} shows how both tasks respond to the privacy budget. The count error grows rapidly at small $\varepsilon$ because the counts depend on the two noisy attributes alone and the inversion amplifies noise. Across five draws per budget, the average classification losses are small. At $\varepsilon=1$, the mean accuracy loss is 0.46 percentage points and the mean ROC AUC loss is 0.65 points. Both gaps shrink at $\varepsilon=5$. The classifier can also use predictors such as Education and Occupation. The results describe the effect of randomization on Adult at this split.

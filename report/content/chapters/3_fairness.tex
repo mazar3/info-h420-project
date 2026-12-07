@@ -1,81 +1,52 @@
 \chapter{Fairness}
 
-The protected attributes are \textbf{Age} (binarized in the classification chapter) and \textbf{Sex}. We measure the group fairness of the classifier, apply a mitigation technique to obtain the \emph{fair classifier}, and compare the two on the test set. The code is in \texttt{notebooks/\allowbreak 3\_fairness.ipynb}; the metric and the mitigation are in \texttt{notebooks/\allowbreak fairness.py}, so that the privacy and fairness chapter can reuse them. We use AI Fairness 360 (\texttt{aif360})~\cite{bellamy2019_aif360}, the library of the course's practice session.
+We audit the predictions by Age and Sex, then train a \emph{fair classifier} with reweighing. The experiment is in \texttt{notebooks/3\_fairness.ipynb} and uses AI Fairness 360~\cite{bellamy2019_aif360}.
 
 \section{Groups and fairness metric}
 
-For each protected attribute, the \emph{privileged} group is the group that receives the favourable outcome (\texttt{>50K}) more often in the data: \texttt{Older} for Age and \texttt{Male} for Sex. The \emph{unprivileged} groups are \texttt{Younger} and \texttt{Female}. The gaps are already in the labels: in the training set, the base rate (share of \texttt{>50K}) is 43.3\% for Older men, 16.4\% for Older women, 15.5\% for Younger men and only 6.1\% for Younger women.
-
-The course presents three notions of group fairness for a binary classifier: equal treatment (the same decision rule for all, or fairness through unawareness), group parity (the same positive rate in each group, also called demographic or statistical parity~\cite{dwork2012_awareness}) and equal opportunity (the same true positive rate~\cite{hardt2016_equal_opportunity}). We choose group parity and measure it with the \textbf{statistical parity difference} of the predictions $\hat{y}$:
+The groups with the higher observed income rates are Older and Male. We compare Younger with Older, Female with Male, and Younger women with Older men. The intersection can reveal gaps hidden by separate comparisons~\cite{kearns2018_gerrymandering}. We use \textbf{statistical parity difference} (SPD)~\cite{dwork2012_awareness}:
 \[
-	\mathrm{SPD} = P(\hat{y} = 1 \mid \text{unprivileged}) - P(\hat{y} = 1 \mid \text{privileged}).
+	\mathrm{SPD} = P(\hat{y}=1\mid\text{unprivileged})-P(\hat{y}=1\mid\text{privileged}).
 \]
-$\mathrm{SPD} = 0$ means parity; a negative value means that the unprivileged group receives the positive prediction less often. We choose this metric for four reasons:
-\begin{itemize}[noitemsep]
-	\item A positive prediction is the favourable outcome (for example, for a loan decision). SPD measures whether each group receives it at the same rate, which corresponds to the legal notion of disparate impact.
-	\item It does not use the true labels. On Adult, the labels contain the historical income gaps between groups. Equal opportunity takes these labels as the truth.
-	\item It is the notion that reweighing targets, as in the course's practice session.
-	\item An auditor only needs the predictions and the real Age and Sex to compute it. This is the setting of the privacy and fairness chapter.
-\end{itemize}
-We compute SPD separately for Age (Younger $-$ Older) and Sex (Female $-$ Male), and for their intersection (Younger Female $-$ Older Male). A classifier can be fair for each attribute and still be unfair for a subgroup defined by both~\cite{kearns2018_gerrymandering}. As a side check, we also report the \textbf{equal opportunity difference}, the difference in true positive rate between the unprivileged and the privileged group.
+Zero means equal positive prediction rates. A negative value means that the unprivileged group receives fewer positive predictions. SPD can be computed without taking historical income labels as the fairness standard. As a secondary check, equal opportunity difference compares true positive rates~\cite{hardt2016_equal_opportunity}.
 
 \section{Mitigation: reweighing}
 
-A mitigation can act on the data (pre-processing), on the training (in-processing) or on the predictions (post-processing). We use \textbf{reweighing}~\cite{kamiran2012_reweighing}, the pre-processing technique of the practice session. It does not change any feature or label. It gives each training row of group $g$ and label $y$ the weight
-\[
-	w(g, y) = \frac{P(g)\,P(y)}{P(g, y)}.
-\]
-A (group, label) combination that is rarer than under independence gets a weight above 1. In the weighted training set, the base rate is the same in every group (24.9\%), and the weights sum to the number of rows. The fair classifier is \emph{the classifier}, built by \texttt{make\_classifier()} with the same hyperparameters, and trained with these sample weights. The comparison is therefore like for like.
+We use reweighing from the practice session~\cite{kamiran2012_reweighing}. Each training row receives weight $P(g)P(y)/P(g,y)$ for its Age $\times$ Sex group $g$ and income label $y$. This makes the positive label rate 24.9\% in all four weighted groups. The fair classifier uses the same features and hyperparameters as the reference classifier. On the validation set, joint reweighing reduced gaps for both attributes more consistently than weighting by either attribute alone, so we selected it before evaluating the test set.
 
-The group $g$ is the combination of Age and Sex (four groups). Independence of the label from the four groups implies independence from Age, from Sex and from their combination. We checked this choice on the validation set, without using the test set. Reweighing on Age only reduces the Age SPD from $-0.250$ to $-0.123$ but leaves the Sex SPD at $-0.166$ (before: $-0.195$). Reweighing on Sex only reduces the Sex SPD to $-0.095$ but leaves the Age SPD at $-0.228$. Reweighing on Age $\times$ Sex gives $-0.103$ for Age, $-0.062$ for Sex and $-0.146$ for the intersection (before: $-0.382$). The cost is about one point of validation accuracy. With these weights, a Younger woman who earns \texttt{>50K} counts 4.08 times, and an Older man who earns \texttt{>50K} counts 0.58 times.
-
+\newpage
 \section{Results}
-
-Table~\ref{tab:3_fairness} gives the chosen metric and the performance of both classifiers on the test set (4,525 rows). Figure~\ref{fig:3_positive_rates} shows the positive rate in each Age $\times$ Sex group.
 
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Fairness and performance of the classifier and of the fair classifier on the test set. SPD and equal opportunity difference: unprivileged minus privileged group; 0 is fair. Positive class: \texttt{>50K}.}
+	\caption{Group fairness and performance on the 4,525 test rows.}
 	\label{tab:3_fairness}
-	\begin{tabular}{lccc}
+	\begin{tabular}{lrrr}
 		\toprule
-		 & True labels & Classifier & Fair classifier \\
+		Measure & True labels & Classifier & Fair classifier \\
 		\midrule
-		\multicolumn{4}{l}{\textit{Statistical parity difference (chosen metric)}} \\
-		Age (Younger $-$ Older)                   & $-0.243$ & $-0.232$ & $\mathbf{-0.103}$ \\
-		Sex (Female $-$ Male)                     & $-0.186$ & $-0.188$ & $\mathbf{-0.082}$ \\
-		Age $\times$ Sex (Younger F. $-$ Older M.) & $-0.366$ & $-0.358$ & $\mathbf{-0.167}$ \\
+		SPD, Younger $-$ Older & $-0.243$ & $-0.232$ & $-0.103$ \\
+		SPD, Female $-$ Male & $-0.186$ & $-0.188$ & $-0.082$ \\
+		SPD, Younger F.\ $-$ Older M. & $-0.366$ & $-0.358$ & $-0.167$ \\
 		\midrule
-		\multicolumn{4}{l}{\textit{Equal opportunity difference (side check)}} \\
-		Age                                       & -- & $-0.170$ & $+0.141$ \\
-		Sex                                       & -- & $-0.132$ & $+0.181$ \\
+		Equal opportunity difference, Age & -- & $-0.170$ & $+0.141$ \\
+		Equal opportunity difference, Sex & -- & $-0.132$ & $+0.181$ \\
 		\midrule
-		\multicolumn{4}{l}{\textit{Performance}} \\
-		Accuracy                                  & -- & 0.8736 & 0.8579 \\
-		Balanced accuracy                         & -- & 0.8027 & 0.7644 \\
-		Precision                                 & -- & 0.7959 & 0.7949 \\
-		Recall                                    & -- & 0.6616 & 0.5782 \\
-		F1                                        & -- & 0.7226 & 0.6694 \\
-		ROC AUC                                   & -- & 0.9291 & 0.9105 \\
-		Positive rate                             & 0.2488 & 0.2069 & 0.1810 \\
+		Accuracy & -- & 0.8736 & 0.8579 \\
+		Recall & -- & 0.6616 & 0.5782 \\
+		F1 & -- & 0.7226 & 0.6694 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
+The reference classifier largely reproduces the gaps in the labels (Table~\ref{tab:3_fairness}). Reweighing roughly halves all three SPD gaps. Most of the change comes from the positive prediction rate for Older men falling from 40.0\% to 25.9\% (Figure~\ref{fig:3_positive_rates}). Accuracy falls by 1.6 percentage points and recall by 8.3 points. The Sex gap in true positive rates grows in absolute terms, so the improvement depends on the fairness metric chosen.
+
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.85\textwidth]{figures/3_positive_rates.pdf}
-	\caption{Share of people predicted \texttt{>50K} in each Age $\times$ Sex group of the test set. The dashed lines give the share of \texttt{>50K} in the true labels.}
+	\includegraphics[width=0.72\textwidth]{figures/3_positive_rates.pdf}
+	\caption{Positive prediction rates by group. Dashed lines show the true positive-label shares.}
 	\label{fig:3_positive_rates}
 \end{figure}
 
-\textbf{The classifier is not fair according to group parity.} Younger people receive the \texttt{>50K} prediction 23 points less often than Older people, and women 19 points less often than men. The gap between Older men (40.0\%) and Younger women (4.2\%) is 36 points. These values are almost equal to the gaps in the true labels: the classifier learns and reproduces the bias of the data.
-
-\textbf{Reweighing halves the statistical parity difference} for Age, for Sex and for their intersection, but it does not remove it. The weights only make the label independent of the groups. The classifier still receives Age and Sex as inputs, and other features (Relationship, Occupation, Education, Hours per week) are correlated with both the groups and the income, so the predictions still depend on the groups. Figure~\ref{fig:3_positive_rates} shows how parity is reached: the positive rate of the three other groups rises a little, close to their base rate, but the positive rate of Older men falls from 40.0\% to 25.9\%, far below their base rate of 44.6\%. Most of the gain therefore comes from lowering the privileged group.
-
-\textbf{Fairness has a cost in accuracy.} The fair classifier loses 1.6 points of accuracy, 3.8 points of balanced accuracy and 5.3 points of F1. Precision does not change, but recall drops from 0.66 to 0.58, because the fair classifier predicts \texttt{>50K} less often (18.1\% instead of 20.7\%) and misses more Older men who earn \texttt{>50K}.
-
-\textbf{Fairness notions conflict.} The equal opportunity difference changes sign: among the people who really earn \texttt{>50K}, Younger people and women are now predicted \texttt{>50K} more often than Older people and men, and the Sex gap is larger in absolute value than before (0.181 against 0.132). This is the impossibility seen in the course: when the base rates differ between groups, fairness notions cannot all hold at once. For example, group parity and equal true and false positive rates (equalized odds) are incompatible for any classifier whose predictions depend on the label~\cite{barocas2023_fairmlbook}, and similar results hold for calibration~\cite{kleinberg2017_tradeoffs,chouldechova2017_disparate_impact}. The choice of metric is therefore a value judgement: our metric assumes that the income gaps in the labels are themselves the result of past discrimination.
-
-The main limits are the following. The results come from one split and one test set, without a confidence interval. The groups depend on the Age threshold of 35; another threshold could hide or reveal a different gap (the gerrymandering issue of the course). Reweighing is a mild intervention; a post-processing technique with one threshold per group could reach parity exactly, at a larger cost in accuracy. Finally, reweighing needs the protected attributes of the training rows. The privacy and fairness chapter studies what happens when only noisy values of Age and Sex are available.
+The remaining gaps are consistent with the model's use of the protected attributes and correlated predictors. The measured gaps depend on the age threshold and one test split.

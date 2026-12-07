@@ -1,58 +1,45 @@
 \setcounter{secnumdepth}{2}
 \chapter{Classification}
 
-The task is supervised binary classification: predict from census attributes whether a person earns more than 50K dollars per year (label \texttt{>50K}, positive class) on the Adult dataset~\cite{becker1996_adult,kohavi1996_nbtree}. The preprocessing, the split and the classifier are implemented once in \texttt{notebooks/common.py}, so that all the following sections use the same pipeline. This section is in \texttt{notebooks/1\_classification.ipynb}.
+We predict whether a person earns more than \$50,000 per year (positive class \texttt{>50K}) using the Adult dataset~\cite{becker1996_adult,kohavi1996_nbtree}. The notebook \texttt{notebooks/1\_classification.ipynb} uses the shared pipeline in \texttt{notebooks/common.py}.
 
 \section{Data and preprocessing}
 
-The file \texttt{adult.data} has 32,561 rows. We follow the preprocessing of the course's explainability practice session:
-\begin{itemize}[noitemsep]
-	\item We drop \texttt{fnlwgt}, a census sampling weight that describes the survey and not the person, \texttt{Education-Num}, which encodes the same information as \texttt{Education}, and \texttt{Marital Status}, which overlaps with \texttt{Relationship}.
-	\item We remove the 2,399 rows (7.4\%) with a missing value (\texttt{?} in Workclass, Occupation or Country). 30,162 rows remain. We assume that these rows are missing at random; we do not impute them.
-	\item We binarize \textbf{Age}: \texttt{Younger} ($\leq 35$) and \texttt{Older} ($> 35$). The threshold is the one of the practice session and is close to the median age (37), so both groups are large: 13,738 Younger and 16,424 Older. A binary Age is also what the fairness and privacy sections need (privileged/unprivileged group, randomized response on two values).
-	\item We bin \texttt{Hours per week} into five categories (PartTime, MidTime, FullTime, OverTime, Excessive).
-	\item We merge the values \texttt{Husband} and \texttt{Wife} of \texttt{Relationship} into \texttt{Married}, because they reveal \texttt{Sex} directly.
-\end{itemize}
-The model uses 11 features: 9 categorical, encoded with one-hot encoding (97 binary columns), and 2 numerical (Capital Gain and Capital Loss), so 99 input columns in total.
+Removing 2,399 rows with missing values leaves 30,162 of the original 32,561 rows. We assume that excluding incomplete rows does not materially change the population studied. We drop the survey weight \texttt{fnlwgt}, the redundant \texttt{Education-Num} and the overlapping \texttt{Marital Status}. We group weekly hours into five bins and merge \texttt{Husband} and \texttt{Wife} into \texttt{Married} to remove this direct indicator of Sex.
 
-The label is imbalanced: 24.9\% of the people earn more than 50K. The base rate also differs between groups: 35.7\% for Older and 12.0\% for Younger, 31.4\% for men and 11.4\% for women. These differences matter for the fairness sections.
+We binarize Age as \texttt{Younger} ($\leq 35$) or \texttt{Older} ($>35$). We use the explainability lab cutoff of 35. It is close to the median (37), gives two large groups and supports binary randomized response in Chapter~4. Nine categorical features are one-hot encoded. Capital Gain and Capital Loss remain numerical.
 
 \section{Split and classifier}
 
-We split the data into a training set (70\%, 21,113 rows), a validation set (15\%, 4,524 rows) and a test set (15\%, 4,525 rows) with a fixed seed. The split is stratified on the label, so each set keeps 24.9\% of positives. The split depends only on the row index and the label, so the private dataset of the privacy section is split into exactly the same rows.
+We use a fixed, label-stratified 70/15/15 split with 21,113 training, 4,524 validation and 4,525 test rows. Each set contains about 24.9\% positives. The split uses the same row indices and labels in the later experiments.
 
-The classifier is a scikit-learn~\cite{pedregosa2011_sklearn} \texttt{Pipeline}: one-hot encoding, then a \texttt{HistGradient\allowbreak Boosting\allowbreak Classifier}. Gradient boosting builds an ensemble of small decision trees; each new tree corrects the errors of the previous ones~\cite{friedman2001_gradient_boosting}. The histogram-based version bins the input values to train faster, as in LightGBM~\cite{ke2017_lightgbm}. We keep the hyperparameters of the practice session (at most 300 trees, maximum depth 5) and do not tune them. With more than 10,000 training rows, scikit-learn enables early stopping: it holds out 10\% of the training set internally and stops when the loss on it no longer decreases. Here training stops after 227 trees.
+The scikit-learn pipeline~\cite{pedregosa2011_sklearn} applies one-hot encoding and histogram-based gradient boosting~\cite{friedman2001_gradient_boosting,ke2017_lightgbm}. We keep the course settings (at most 300 trees of depth 5). Early stopping ends training after 227 trees. The validation set is available for model checks and later choices such as fairness mitigation.
 
-The validation set is not used for tuning. We use it for one check: the train and validation scores (Table~\ref{tab:1_performance}) differ by about one point of accuracy and two points of F1, so the classifier does not overfit much. The validation set stays available for the later sections, for example to choose a fairness mitigation without touching the test set.
-
+\newpage
 \section{Performance on the test set}
 
-Because the label is imbalanced, accuracy alone is misleading~\cite{he2009_imbalanced}: a classifier that always predicts \texttt{<=50K} is already 75\% accurate. We therefore also report balanced accuracy, precision, recall and F1 for the positive class, and the ROC AUC, which measures how well the predicted probabilities rank positives above negatives, independently of the 0.5 decision threshold. The baseline is a majority-class \texttt{DummyClassifier}.
+A majority-class baseline is already 75.1\% accurate, so we also inspect balanced accuracy, positive-class precision and recall, F1 and ROC AUC~\cite{he2009_imbalanced}. Table~\ref{tab:1_performance} reports the reference scores for the later chapters.
 
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Performance of the classifier and of the majority-class baseline. Positive class: \texttt{>50K}.}
+	\caption{Test-set performance. Positive class: \texttt{>50K}.}
 	\label{tab:1_performance}
-	\begin{tabular}{lcccccc}
+	\begin{tabular}{lrrrrrr}
 		\toprule
-		 & Accuracy & Bal.\ acc. & Precision & Recall & F1 & ROC AUC \\
+		Model & Accuracy & Bal.\ acc. & Precision & Recall & F1 & ROC AUC \\
 		\midrule
-		Classifier, train      & 0.8755 & 0.8058 & 0.7995 & 0.6670 & 0.7273 & 0.9354 \\
-		Classifier, validation & 0.8647 & 0.7950 & 0.7666 & 0.6563 & 0.7072 & 0.9233 \\
-		\textbf{Classifier, test} & \textbf{0.8736} & \textbf{0.8027} & \textbf{0.7959} & \textbf{0.6616} & \textbf{0.7226} & \textbf{0.9291} \\
-		Baseline, test         & 0.7512 & 0.5000 & 0.0000 & 0.0000 & 0.0000 & 0.5000 \\
+		Classifier & 0.8736 & 0.8027 & 0.7959 & 0.6616 & 0.7226 & 0.9291 \\
+		Majority baseline & 0.7512 & 0.5000 & 0.0000 & 0.0000 & 0.0000 & 0.5000 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-On the test set the classifier reaches 0.874 accuracy, 12 points above the baseline, and a ROC AUC of 0.929. Figure~\ref{fig:1_test_performance} shows the confusion matrix. The errors are not symmetric: precision is high (80\% of the predicted \texttt{>50K} are correct, 191 false positives), but recall is lower (the classifier misses 381 of the 1,126 people who earn more than 50K, a third of them). With the default threshold of 0.5, the classifier favours the majority class. These test scores are the reference for the following sections.
+The classifier gains 12.2 percentage points of accuracy over the baseline. At the default threshold of 0.5, it misses 381 of 1,126 positive cases (Figure~\ref{fig:1_test_performance}). These estimates come from one split. The course age threshold and the exclusion of incomplete rows can affect the results.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=\textwidth]{figures/1_test_performance.pdf}
-	\caption{Confusion matrix (left) and ROC curve (right) of the classifier on the test set (4,525 rows).}
+	\includegraphics[width=0.88\textwidth]{figures/1_test_performance.pdf}
+	\caption{Confusion matrix and ROC curve on the 4,525 test rows.}
 	\label{fig:1_test_performance}
 \end{figure}
-
-The main limits are the following. The removed rows may not be missing at random. The Age threshold and the \texttt{Hours per week} bins come from the practice session, not from a study of the data. The test score is a single estimate from one split, without a confidence interval. Finally, the classifier still uses Age, Sex and Race as inputs; its fairness is studied in the fairness chapter.
