@@ -40,7 +40,7 @@ Le **prétraitement** transforme les données brutes en données utilisables par
 
 Un modèle travaille avec des nombres. Pour une variable **catégorielle** (**categorical**) comme `Race`, on crée une colonne binaire par valeur possible : `Race_White`, `Race_Black`, etc. Pour une personne, une seule de ces colonnes vaut 1, les autres 0. On n'utilise pas un simple numéro (White = 1, Black = 2…), car cela inventerait un ordre qui n'existe pas.
 
-Le modèle utilise **11 attributs** : 9 catégoriels, encodés en one-hot (99 colonnes binaires au total), et 2 **numériques** (Capital Gain, Capital Loss), passés tels quels (**passthrough**).
+Le modèle utilise **11 attributs** : 9 catégoriels, encodés en one-hot (97 colonnes binaires), et 2 **numériques** (Capital Gain, Capital Loss), passés tels quels (**passthrough**). Le modèle reçoit donc 99 colonnes en entrée.
 
 ### Déséquilibre des classes (class imbalance)
 
@@ -133,7 +133,7 @@ Avec 75 % de `<=50K`, un modèle trivial qui répond toujours `<=50K` (**majorit
 | **Classifier, test** | **0,8736** | **0,8027** | **0,7959** | **0,6616** | **0,7226** | **0,9291** |
 | Baseline, test | 0,7512 | 0,5000 | 0 | 0 | 0 | 0,5000 |
 
-Message à retenir : le classifier gagne **12 points d'accuracy** sur la baseline et classe très bien les personnes (AUC 0,93). Ses erreurs sont **asymétriques** : il se trompe rarement quand il dit `>50K` (191 FP), mais il manque beaucoup de vrais `>50K` (381 FN). Avec le seuil par défaut 0,5 et une classe positive minoritaire, il penche vers la classe majoritaire. Baisser le seuil augmenterait le recall mais diminuerait la precision : c'est un **compromis** (**trade-off**). Le score de test 0,8736 est très proche de celui de la séance pratique (environ 0,86). C'est la référence des sections suivantes.
+Message à retenir : le classifier gagne **12 points d'accuracy** sur la baseline et classe très bien les personnes (AUC 0,93). Ses erreurs sont **asymétriques** : il se trompe rarement quand il dit `>50K` (191 FP), mais il manque beaucoup de vrais `>50K` (381 FN). Avec le seuil par défaut 0,5 et une classe positive minoritaire, il penche vers la classe majoritaire. Baisser le seuil augmenterait le recall mais diminuerait la precision : c'est un **compromis** (**trade-off**). Le score de test 0,8736 est très proche de celui de la séance pratique (0,866). C'est la référence des sections suivantes.
 
 ## 6. Limites
 

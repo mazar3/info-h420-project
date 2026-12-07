@@ -13,7 +13,7 @@ The file \texttt{adult.data} has 32,561 rows. We follow the preprocessing of the
 	\item We bin \texttt{Hours per week} into five categories (PartTime, MidTime, FullTime, OverTime, Excessive).
 	\item We merge the values \texttt{Husband} and \texttt{Wife} of \texttt{Relationship} into \texttt{Married}, because they reveal \texttt{Sex} directly.
 \end{itemize}
-The model uses 11 features: 9 categorical, encoded with one-hot encoding (99 binary columns in total), and 2 numerical (Capital Gain and Capital Loss).
+The model uses 11 features: 9 categorical, encoded with one-hot encoding (97 binary columns), and 2 numerical (Capital Gain and Capital Loss), so 99 input columns in total.
 
 The label is imbalanced: 24.9\% of the people earn more than 50K. The base rate also differs between groups: 35.7\% for Older and 12.0\% for Younger, 31.4\% for men and 11.4\% for women. These differences matter for the fairness sections.
 
@@ -27,7 +27,7 @@ The validation set is not used for tuning. We use it for one check: the train an
 
 \section{Performance on the test set}
 
-Because the label is imbalanced, accuracy alone is misleading: a classifier that always predicts \texttt{<=50K} is already 75\% accurate~\cite{he2009_imbalanced}. We therefore also report balanced accuracy, precision, recall and F1 for the positive class, and the ROC AUC, which measures how well the predicted probabilities rank positives above negatives, independently of the 0.5 decision threshold. The baseline is a majority-class \texttt{DummyClassifier}.
+Because the label is imbalanced, accuracy alone is misleading~\cite{he2009_imbalanced}: a classifier that always predicts \texttt{<=50K} is already 75\% accurate. We therefore also report balanced accuracy, precision, recall and F1 for the positive class, and the ROC AUC, which measures how well the predicted probabilities rank positives above negatives, independently of the 0.5 decision threshold. The baseline is a majority-class \texttt{DummyClassifier}.
 
 \begin{table}[H]
 	\centering
