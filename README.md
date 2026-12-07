@@ -40,12 +40,12 @@ If you need to change `common.py`, tell the group first: every part depends on i
 
 One notebook per section in `notebooks/`, named after the section (`3_fairness.ipynb`, …). Only edit your own notebooks.
 
-| Part | Sections | Owner |
+| Part | Sections |
 |---|---|---|
-| A | 1 Classification, 2 Sustainability | |
-| B | 3 Fairness, 5 Privacy and fairness | |
-| C | 4 Privacy, 8 Free exploration | |
-| D | 6 Explainability, 7 Explainability and LLMs | |
+| A | 1 Classification, 2 Sustainability |
+| B | 3 Fairness, 5 Privacy and fairness |
+| C | 4 Privacy, 8 Free exploration |
+| D | 6 Explainability, 7 Explainability and LLMs |
 
 ## Data
 
