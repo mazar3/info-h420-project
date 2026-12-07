@@ -1,229 +1,232 @@
-# Fiche d'étude — Section 3 : Équité (Fairness)
+# Study notes — Section 3: Fairness
 
-Cette fiche prépare la présentation orale de la section 3 et les questions qui suivent. Elle part de zéro : aucune connaissance préalable de l'équité algorithmique n'est supposée. Code : `notebooks/3_fairness.ipynb` et `notebooks/fairness.py`. Rapport : chapitre 3. Le classifieur étudié est celui de la section 1 (`make_classifier()` dans `common.py`).
+These notes prepare you to present Section 3 and answer follow-up questions. They introduce algorithmic fairness from scratch. The code is in `notebooks/3_fairness.ipynb` and `notebooks/fairness.py`, and Chapter 3 covers this topic in the report. We use the classifier from Section 1 (`make_classifier()` in `common.py`).
 
-## 1. Le problème : un modèle peut discriminer
+## 1. How a model can discriminate
 
-Un modèle d'apprentissage automatique apprend à partir de données historiques. Si ces données contiennent des inégalités entre groupes de personnes, le modèle les apprend et les reproduit dans ses décisions. On parle de **biais** (**bias**).
+A machine learning model learns from historical data. If the data contain inequalities between groups of people, the model learns those patterns and reproduces them in its decisions. This is called **bias**.
 
-L'exemple du cours est **COMPAS**, un logiciel américain qui estime le risque de récidive d'un condamné et que des juges utilisaient. L'organisation de presse ProPublica a comparé ses prédictions à ce qui s'est réellement passé pour plus de 10 000 personnes :
-- le logiciel avait le même taux de bonnes détections (**recall**, **true positive rate**) pour les personnes noires et blanches ;
-- mais ses erreurs étaient différentes : beaucoup plus de **faux positifs** (classé à haut risque sans récidiver) pour les personnes noires.
+The course uses **COMPAS** as an example. Judges in the United States used this software to estimate the risk that a convicted person would reoffend. The news organization ProPublica compared the software's predictions with what actually happened to more than 10,000 people.
 
-ProPublica a conclu à une discrimination ; l'entreprise a répondu que son outil était équitable selon une autre définition. Les deux avaient raison, chacun selon sa définition. **Message clé du cours : il existe plusieurs définitions de l'équité, et elles sont souvent incompatibles.**
+- The software correctly identified people who went on to reoffend at the same rate for Black and white people. This rate is called **recall** or the **true positive rate**.
+- The errors differed between groups. The software produced many more **false positives** for Black people, classifying them as high risk when they did not reoffend.
 
-### Pourquoi c'est pertinent pour Adult
+ProPublica concluded that the software discriminated. The company said its tool was fair under a different definition. Each conclusion held under its own definition. **There are several definitions of fairness, and they are often incompatible.**
 
-Notre classifieur prédit si une personne gagne plus de 50 000 dollars par an (`>50K`). Imaginons qu'il serve à accorder un prêt ou à cibler une offre : la prédiction `>50K` est alors le résultat **favorable** (**favourable outcome**). Or, dans les données (recensement américain de 1994), les taux de `>50K` sont très différents selon l'âge et le sexe. Un modèle entraîné sur ces données risque d'accorder le résultat favorable surtout aux hommes plus âgés.
+### Why this matters for Adult
 
-## 2. Le vocabulaire de base
+Our classifier predicts whether a person earns more than $50,000 a year (`>50K`). Suppose we used it to approve a loan or target an offer. In that case, a `>50K` prediction is the **favorable outcome**. In the data, which come from the 1994 US census, the share of people earning `>50K` varies widely by age and sex. A model trained on these data may give the favorable outcome mainly to older men.
 
-- **Attribut protégé** (**protected attribute**, ou **sensitive attribute**) : une caractéristique sur laquelle on ne doit pas discriminer (sexe, origine, âge…). Ici : **Age** et **Sex**, imposés par l'énoncé.
-- **Groupe privilégié** (**privileged group**) : le groupe historiquement avantagé, qui reçoit plus souvent le résultat favorable. Ici `Older` (> 35 ans) et `Male`.
-- **Groupe non privilégié** (**unprivileged group**) : l'autre groupe, historiquement désavantagé. Ici `Younger` (≤ 35 ans) et `Female`. Le cours l'appelle aussi **protected group** (groupe protégé).
-- **Taux de base** (**base rate**) : la proportion de vrais `>50K` dans un groupe, d'après les étiquettes.
-- **Taux de positifs** (**positive rate**, ou **selection rate**) : la proportion de personnes que le modèle **prédit** `>50K` dans un groupe.
+## 2. Basic terminology
 
-Dans le jeu d'entraînement, les taux de base des quatre combinaisons Age × Sex sont :
+- A **protected attribute**, also called a **sensitive attribute**, is a characteristic such as sex, origin, or age that should not be used to discriminate. The assignment specifies **Age** and **Sex**.
+- The **privileged group** is the historically advantaged group that receives the favorable outcome more often. Here the groups are `Older` (over 35) and `Male`.
+- The **unprivileged group** is the historically disadvantaged group. Here the groups are `Younger` (35 or younger) and `Female`. The course also uses the term **protected group**.
+- The **base rate** is the proportion of people in a group whose true label is `>50K`.
+- The **positive rate**, also called the **selection rate**, is the proportion of people in a group for whom the model **predicts** `>50K`.
 
-| Groupe | Taux de base `>50K` |
+The training set has the following base rates for the four Age × Sex groups.
+
+| Group | `>50K` base rate |
 |---|---|
-| Older Male | 43,3 % |
-| Older Female | 16,4 % |
-| Younger Male | 15,5 % |
-| Younger Female | 6,1 % |
+| Older Male | 43.3% |
+| Older Female | 16.4% |
+| Younger Male | 15.5% |
+| Younger Female | 6.1% |
 
-Les écarts existent donc **avant** tout modèle.
+These gaps are already present **before** we train a model.
 
-### Discrimination directe et indirecte (vue juridique du cours)
+### Direct and indirect discrimination (the legal concepts covered in the course)
 
-- **Disparate treatment** (discrimination directe) : traiter les personnes différemment selon l'attribut protégé, intentionnellement.
-- **Disparate impact** (discrimination indirecte) : la même règle pour tous, mais un résultat très différent selon le groupe. Exemple du cours : un test d'embauche donné à tout le monde, mais qui élimine surtout un groupe.
-- **Affirmative action** (discrimination positive) : favoriser volontairement un groupe historiquement désavantagé.
+- **Disparate treatment** (direct discrimination) means intentionally treating people differently based on a protected attribute.
+- **Disparate impact** (indirect discrimination) occurs when a rule applies to everyone and produces very different outcomes across groups. The course gives the example of a hiring test that everyone takes and that screens out people mostly from one group.
+- **Affirmative action** (positive discrimination) means deliberately favoring a historically disadvantaged group.
 
-### Équité de groupe et équité individuelle
+### Group fairness and individual fairness
 
-- **Group fairness** (équité de groupe) : le groupe non privilégié doit être traité, en moyenne, comme le groupe privilégié. On compare des moyennes de groupes.
-- **Individual fairness** (équité individuelle) : deux personnes semblables sur ce qui compte doivent recevoir la même décision.
+- **Group fairness** means treating the unprivileged group the same as the privileged group on average. We compare group averages.
+- **Individual fairness** means giving the same decision to two people who are similar in relevant ways.
 
-L'énoncé demande l'**équité de groupe**.
+The assignment asks us to assess **group fairness**.
 
-## 3. Les notions d'équité de groupe pour un classifieur
+## 3. Definitions of group fairness for a classifier
 
-Un classifieur produit un **score** (une probabilité d'être `>50K`), puis applique un **seuil** (**threshold**, ici 0,5) pour décider. Le cours (exemple du prêt, groupes « bleu » et « orange ») présente trois notions :
+A classifier produces a **score** (the probability of being in `>50K`) and applies a **threshold** (0.5 here) to make a decision. The course uses a loan example with blue and orange groups to illustrate three definitions.
 
-1. **Equal treatment** (égalité de traitement), aussi appelée **fairness through unawareness** ou « color-blindness » : on ignore l'attribut protégé, même seuil pour tout le monde. Problème : si les scores sont distribués différemment selon le groupe, l'**impact** reste inégal. De plus, d'autres variables (**proxies**) révèlent indirectement le groupe.
-2. **Group parity**, aussi appelée **demographic parity** ou **statistical parity** : le **même taux de positifs** dans chaque groupe. Chaque groupe a la même chance d'obtenir le résultat favorable.
-3. **Equal opportunity** (égalité des chances) : le **même true positive rate** dans chaque groupe. Parmi les personnes qui « méritent » le résultat favorable (vrai `>50K`), chaque groupe a la même chance d'être bien détecté.
+1. **Equal treatment**, also called **fairness through unawareness** or “color-blindness”, ignores the protected attribute and applies the same threshold to everyone. If the score distributions differ between groups, the **impact** remains unequal. Other variables can also indirectly reveal group membership. These variables are called **proxies**.
+2. **Group parity**, also called **demographic parity** or **statistical parity**, requires the **same positive rate** in each group. Each group has the same chance of receiving the favorable outcome.
+3. **Equal opportunity** requires the **same true positive rate** in each group. Among people who “qualify” for the favorable outcome (those whose true label is `>50K`), people in each group have the same chance of being correctly identified.
 
-Une variante plus stricte, **equalized odds**, exige aussi le même **false positive rate**.
+A stricter definition, **equalized odds**, also requires the same **false positive rate**.
 
-### Le résultat d'impossibilité (« you cannot have it all »)
+### The impossibility result (“you cannot have it all”)
 
-Quand les taux de base diffèrent entre les groupes, ces notions ne peuvent pas toutes être satisfaites en même temps. Par exemple, la parité statistique et l'equalized odds sont incompatibles pour tout classifieur dont les prédictions dépendent de la vraie étiquette (seul un classifieur trivial, qui ignore l'étiquette, peut satisfaire les deux). Un classifieur parfait ne satisfait pas non plus la parité : son taux de positifs est égal au taux de base de chaque groupe. COMPAS est un autre cas du même phénomène : ProPublica regardait les taux d'erreur, l'entreprise regardait une autre notion (la calibration des scores), et les deux ne peuvent pas être égales entre groupes en même temps. **Il faut donc choisir une notion et justifier ce choix.**
+When base rates differ across groups, these definitions cannot all be satisfied at once. For example, statistical parity and equalized odds are incompatible for any classifier whose predictions depend on the true label. Only a trivial classifier whose predictions are independent of the label can satisfy both. Even a perfect classifier fails to achieve parity because its positive rate equals the base rate in each group. COMPAS illustrates the same issue. ProPublica looked at error rates and the company looked at score calibration. The two criteria cannot hold across groups at the same time. **We therefore need to choose a definition and justify that choice.**
 
-## 4. Notre métrique : statistical parity difference
+## 4. Our fairness metric — statistical parity difference
 
-### Définition
+### Definition
 
-$$\mathrm{SPD} = P(\hat{y} = 1 \mid \text{non privilégié}) - P(\hat{y} = 1 \mid \text{privilégié})$$
+$$\mathrm{SPD} = P(\hat{y} = 1 \mid \text{unprivileged}) - P(\hat{y} = 1 \mid \text{privileged})$$
 
-où $\hat{y}$ est la prédiction du modèle (1 = `>50K`).
+Here $\hat{y}$ is the model's prediction (1 = `>50K`).
 
-- **SPD = 0** : parité parfaite.
-- **SPD < 0** : le groupe non privilégié reçoit moins souvent la prédiction favorable.
-- Exemple : SPD = −0,23 signifie « 23 points de pourcentage de moins ».
+- **SPD = 0** means perfect parity.
+- **SPD < 0** means the unprivileged group receives the favorable prediction less often.
+- For example, SPD = −0.23 means “23 percentage points less often”.
 
-Une variante est le **disparate impact ratio** (le rapport des deux taux au lieu de la différence), avec la « règle des 80 % » en droit américain. Nous utilisons la différence, comme dans la séance pratique (`mean_difference`, `statistical_parity_difference` d'aif360).
+Another measure, the **disparate impact ratio**, divides the two rates and is associated with the “80% rule” in US law. We use the difference, as in the lab (`mean_difference` and `statistical_parity_difference` in aif360).
 
-### Pourquoi ce choix (à savoir expliquer)
+### How to explain our choice
 
-1. **La prédiction positive est un avantage.** SPD mesure si chaque groupe l'obtient au même taux, c'est-à-dire l'absence de **disparate impact**.
-2. **SPD n'utilise pas les vraies étiquettes.** Sur Adult, les étiquettes reflètent des inégalités historiques de revenu (entre hommes et femmes notamment). L'equal opportunity, elle, prend ces étiquettes comme la vérité à respecter.
-3. **C'est la notion que le reweighing vise**, comme dans la séance pratique : la cohérence métrique–méthode est claire.
-4. **Facile à auditer** : il suffit des prédictions et du vrai Age/Sex, sans rien savoir du modèle. C'est exactement le rôle de l'auditeur en section 5.
+1. **A positive prediction gives an advantage.** SPD measures whether each group receives it at the same rate, which would indicate no **disparate impact**.
+2. **SPD can be calculated without the true labels.** In Adult, the labels reflect historical income inequalities, especially between men and women. Equal opportunity takes these labels as the ground truth.
+3. **SPD measures the kind of fairness that reweighing targets.** This matches the approach used in the lab.
+4. **SPD is easy to audit.** The auditor only needs the predictions and the true Age and Sex values. This is exactly what the auditor does in Section 5.
 
-### Deux attributs : séparément et en intersection
+### Measuring the two attributes separately and together
 
-Nous calculons SPD :
-- pour **Age** (Younger − Older) ;
-- pour **Sex** (Female − Male) ;
-- pour l'**intersection** Age × Sex (Younger Female − Older Male).
+We calculate SPD for
 
-Pourquoi l'intersection ? Un modèle peut sembler équitable pour chaque attribut pris seul, mais injuste pour un sous-groupe défini par les deux. On parle d'**équité intersectionnelle** (**intersectional fairness**) ou de **subgroup fairness**. Le cours en parle sous le nom de **gerrymandering** : la façon de découper les groupes peut cacher ou révéler une discrimination.
+- **Age** (Younger − Older)
+- **Sex** (Female − Male)
+- the **intersection** Age × Sex (Younger Female − Older Male)
 
-**Métrique secondaire** (vérification, pas notre critère) : l'**equal opportunity difference** = TPR(non privilégié) − TPR(privilégié). Elle sert à montrer le conflit entre notions.
+Why look at the intersection? A model can appear fair for each attribute on its own and still disadvantage a subgroup defined by both. This is called **intersectional fairness** or **subgroup fairness**. The course discusses it under **gerrymandering**. How we define groups can hide or reveal discrimination.
 
-## 5. Les trois familles de correction (mitigation)
+Our **secondary metric** is the **equal opportunity difference** = TPR(unprivileged) − TPR(privileged). We use it as a check to show how the definitions can conflict.
 
-Le cours distingue trois points d'intervention dans le pipeline données → modèle → résultat :
+## 5. Three types of bias mitigation
 
-| Famille | Où ? | Exemples |
+The course distinguishes three points where we can intervene in the pipeline from data to model to outcome.
+
+| Type | Where? | Examples |
 |---|---|---|
-| **Pre-processing** | sur les données d'entraînement | **reweighing**, modification des étiquettes ou des features |
-| **In-processing** | pendant l'entraînement | ajout d'une contrainte d'équité à l'optimisation (ex. adversarial debiasing) |
-| **Post-processing** | sur les prédictions | seuils différents par groupe, reranking (vu pour le ranking dans le cours) |
+| **Pre-processing** | In the training data | **Reweighing**, changing the labels or features |
+| **In-processing** | During training | Adding a fairness constraint to the optimization (e.g. adversarial debiasing) |
+| **Post-processing** | Applied to the predictions | Different thresholds for different groups, reranking (covered in the course's ranking material) |
 
-## 6. Notre technique : le reweighing
+## 6. Our technique — reweighing
 
-### Principe
+### How it works
 
-Le **reweighing** (Kamiran et Calders, 2012) ne modifie ni les features ni les étiquettes. Il donne un **poids** (**sample weight**) à chaque ligne d'entraînement :
+**Reweighing** (Kamiran and Calders, 2012) keeps the original features and labels and assigns a **sample weight** to each training row.
 
 $$w(g, y) = \frac{P(g)\,P(y)}{P(g, y)}$$
 
-- $g$ : le groupe de la personne ; $y$ : son étiquette.
-- $P(g)\,P(y)$ : la fréquence attendue de la combinaison (groupe, étiquette) **si l'étiquette était indépendante du groupe**.
-- $P(g, y)$ : la fréquence **observée**.
+- $g$ is the person's group and $y$ is their label.
+- $P(g)\,P(y)$ is the expected frequency of the (group, label) combination **if the label were independent of the group**.
+- $P(g, y)$ is the **observed** frequency.
 
-Une combinaison plus rare que sous l'indépendance reçoit un poids > 1 ; une combinaison trop fréquente, un poids < 1. Après pondération, le **taux de base est le même dans tous les groupes** (24,9 %). La somme des poids reste égale au nombre de lignes.
+If a combination occurs less often than we would expect under independence, it gets a weight > 1. If it occurs more often, it gets a weight < 1. After weighting, the **base rate is the same in every group** (24.9%). The weights still sum to the number of rows.
 
-Ensuite, le modèle s'entraîne en tenant compte des poids : une ligne de poids 4 compte comme 4 lignes identiques dans la fonction de perte. Le `HistGradientBoostingClassifier` accepte ces poids (`clf__sample_weight=w` dans le `Pipeline`).
+The model then uses the weights during training. A row with a weight of 4 counts as 4 identical rows in the loss function. The `HistGradientBoostingClassifier` accepts these weights (`clf__sample_weight=w` in the `Pipeline`).
 
-### Nos poids (groupes Age × Sex, jeu d'entraînement)
+### Our weights (Age × Sex groups, training set)
 
-| Groupe | Poids si `<=50K` | Poids si `>50K` |
+| Group | Weight for `<=50K` | Weight for `>50K` |
 |---|---|---|
-| Older Female | 0,90 | 1,52 |
-| Older Male | 1,32 | 0,58 |
-| Younger Female | 0,80 | **4,08** |
-| Younger Male | 0,89 | 1,60 |
+| Older Female | 0.90 | 1.52 |
+| Older Male | 1.32 | 0.58 |
+| Younger Female | 0.80 | **4.08** |
+| Younger Male | 0.89 | 1.60 |
 
-Lecture : une jeune femme qui gagne `>50K` compte environ 4 fois ; un homme âgé qui gagne `>50K` compte environ 0,6 fois.
+A younger woman in the `>50K` income bracket counts as about 4 observations. An older man earning `>50K` counts as about 0.6 of an observation.
 
-### Pourquoi le reweighing ?
+### Why use reweighing?
 
-- C'est la technique de la séance pratique du cours, implémentée dans **AI Fairness 360** (**aif360**, IBM), la bibliothèque du cours.
-- Simple et transparent : une formule, aucun hyperparamètre.
-- Il ne change pas le modèle : le **fair classifier** est exactement `make_classifier()` + des poids. La comparaison avec le classifieur est donc juste (**like for like**).
-- Il se réutilise facilement en section 5 (on recalcule les poids à partir des Age/Sex bruités).
+- The course uses this technique in the lab and implements it with IBM's **AI Fairness 360** (**aif360**) library.
+- It is simple and transparent, with one formula and no hyperparameters.
+- The **fair classifier** uses exactly the same model (`make_classifier()`) and adds sample weights. This lets us make a **like-for-like** comparison with the original classifier.
+- It is easy to reuse in Section 5 by recalculating the weights from noisy Age and Sex values.
 
-### Pourquoi les quatre groupes Age × Sex ?
+### Why use all four Age × Sex groups?
 
-Si on repondère sur Age seul, l'étiquette devient indépendante de Age mais pas de Sex (et inversement). Repondérer sur les **quatre groupes croisés** rend l'étiquette indépendante de Age, de Sex et de leur combinaison. Nous l'avons vérifié sur le **validation set** (sans toucher au test set) :
+Reweighing by Age alone makes the label independent of Age only. The same applies to Sex when we use it alone. Reweighing across the **four intersectional groups** makes the label independent of Age, Sex, and their combination. We checked this on the **validation set** and reserved the test set for the final evaluation.
 
-| Repondération sur | SPD Age | SPD Sex | SPD Age × Sex | Accuracy |
+| Reweighing by | SPD Age | SPD Sex | SPD Age × Sex | Accuracy |
 |---|---|---|---|---|
-| rien | −0,250 | −0,195 | −0,382 | 0,865 |
-| Age seul | −0,123 | −0,166 | −0,254 | 0,859 |
-| Sex seul | −0,228 | −0,095 | −0,281 | 0,862 |
-| **Age × Sex** | **−0,103** | **−0,062** | **−0,146** | 0,853 |
+| None | −0.250 | −0.195 | −0.382 | 0.865 |
+| Age only | −0.123 | −0.166 | −0.254 | 0.859 |
+| Sex only | −0.228 | −0.095 | −0.281 | 0.862 |
+| **Age × Sex** | **−0.103** | **−0.062** | **−0.146** | 0.853 |
 
-## 7. Ce que nous avons fait, étape par étape
+## 7. What we did, step by step
 
-Voir `notebooks/3_fairness.ipynb` :
+See `notebooks/3_fairness.ipynb`.
 
-1. Charger les données et le même découpage 70/15/15 que la section 1 (`load_data()`, `split()`).
-2. Définir groupes privilégiés / non privilégiés (`PRIVILEGED`, `UNPRIVILEGED` de `common.py`) et afficher les taux de base par groupe.
-3. Entraîner **le classifieur** et mesurer SPD sur le **test set** (Age, Sex, intersection), et le comparer aux écarts des vraies étiquettes.
-4. Calculer les poids de reweighing (`reweighing_weights()`) et vérifier que le taux de base pondéré est égal (24,9 %) dans les quatre groupes.
-5. Choisir les groupes de repondération sur le **validation set** (tableau ci-dessus).
-6. Entraîner le **fair classifier** (`fit_fair_classifier()`) et mesurer SPD sur le test set.
-7. Vérification secondaire : equal opportunity difference.
-8. Comparer les performances (mêmes métriques qu'en section 1) : le compromis équité–précision.
-9. Figure : taux de positifs par groupe (`report/figures/3_positive_rates.pdf`).
+1. Load the data and use the same 70/15/15 split as in Section 1 (`load_data()`, `split()`).
+2. Define the privileged and unprivileged groups (`PRIVILEGED` and `UNPRIVILEGED` in `common.py`) and display the base rates by group.
+3. Train **the classifier** and measure SPD on the **test set** for Age, Sex, and their intersection. Compare these values with the gaps in the true labels.
+4. Calculate the reweighing weights (`reweighing_weights()`) and verify that the weighted base rate is the same (24.9%) across all four groups.
+5. Choose the groups to reweigh using the **validation set** (see the table above).
+6. Train the **fair classifier** (`fit_fair_classifier()`) and measure SPD on the test set.
+7. Calculate the equal opportunity difference as a secondary check.
+8. Compare performance using the same metrics as in Section 1 to assess the trade-off between fairness and accuracy.
+9. Plot the positive rates by group (`report/figures/3_positive_rates.pdf`).
 
-Les fonctions sont dans `notebooks/fairness.py` : `reweighing_weights`, `fit_fair_classifier`, `statistical_parity`, `equal_opportunity`, `selection_rates`. Elles s'appuient sur aif360 (`Reweighing`, `statistical_parity_difference`, `equal_opportunity_difference`).
+The functions in `notebooks/fairness.py` are `reweighing_weights`, `fit_fair_classifier`, `statistical_parity`, `equal_opportunity`, and `selection_rates`. They use aif360 (`Reweighing`, `statistical_parity_difference`, and `equal_opportunity_difference`).
 
-## 8. Nos résultats et comment les lire
+## 8. Our results and how to interpret them
 
-### Statistical parity difference (test set, 4 525 lignes)
+### Statistical parity difference (test set, 4,525 rows)
 
-| SPD | Vraies étiquettes | Classifier | Fair classifier |
+| SPD | True labels | Classifier | Fair classifier |
 |---|---|---|---|
-| Age (Younger − Older) | −0,243 | −0,232 | **−0,103** |
-| Sex (Female − Male) | −0,186 | −0,188 | **−0,082** |
-| Age × Sex (Younger F. − Older M.) | −0,366 | −0,358 | **−0,167** |
+| Age (Younger − Older) | −0.243 | −0.232 | **−0.103** |
+| Sex (Female − Male) | −0.186 | −0.188 | **−0.082** |
+| Age × Sex (Younger F. − Older M.) | −0.366 | −0.358 | **−0.167** |
 
-**Lecture.**
-- **Le classifieur n'est pas équitable** au sens de la parité : les jeunes reçoivent la prédiction `>50K` 23 points moins souvent que les plus âgés, les femmes 19 points moins souvent que les hommes, et l'écart entre hommes âgés (40,0 %) et jeunes femmes (4,2 %) est de 36 points.
-- Ces écarts sont **presque identiques à ceux des vraies étiquettes** : le modèle apprend et reproduit le biais des données.
-- **Le fair classifier divise l'écart par deux environ** pour Age, Sex et l'intersection. L'écart est **réduit, pas supprimé**.
+**How to read the results**
 
-### Pourquoi l'écart ne disparaît pas ?
+- **The classifier falls short of statistical parity.** Younger people receive the `>50K` prediction 23 percentage points less often than older people. Women receive it 19 points less often than men. The gap between older men (40.0%) and younger women (4.2%) is 36 points.
+- These gaps are **almost identical to the ones in the true labels**. The model learns and reproduces the bias in the data.
+- **The fair classifier roughly halves the gaps** for Age, Sex, and their intersection. **A gap remains** in every case.
 
-Le reweighing rend l'**étiquette** indépendante du groupe dans les données pondérées, pas les **prédictions**. Le modèle voit toujours Age et Sex en entrée, et d'autres variables corrélées à la fois au groupe et au revenu (**proxies** : Relationship, Occupation, Education, Hours per week). Les prédictions dépendent donc encore du groupe.
+### Why does the gap persist?
 
-### Taux de positifs par groupe (test set)
+Reweighing makes the **label** independent of the group in the weighted data. The model still receives Age and Sex as inputs, along with other variables that correlate with both group membership and income (**proxies** such as Relationship, Occupation, Education, and Hours per week). As a result, its **predictions** still depend on the group.
 
-| Groupe | Vraies étiquettes | Classifier | Fair classifier |
+### Positive rates by group (test set)
+
+| Group | True labels | Classifier | Fair classifier |
 |---|---|---|---|
-| Older Female | 0,167 | 0,118 | 0,159 |
-| Older Male | 0,446 | 0,400 | 0,259 |
-| Younger Female | 0,080 | 0,042 | 0,092 |
-| Younger Male | 0,138 | 0,103 | 0,143 |
+| Older Female | 0.167 | 0.118 | 0.159 |
+| Older Male | 0.446 | 0.400 | 0.259 |
+| Younger Female | 0.080 | 0.042 | 0.092 |
+| Younger Male | 0.138 | 0.103 | 0.143 |
 
-**Lecture importante** : les trois autres groupes montent un peu (près de leur taux de base), mais les hommes âgés **descendent fortement** (0,40 → 0,26, bien sous leur taux de base de 0,45). L'essentiel du gain de parité vient donc d'une **baisse pour le groupe privilégié** (**levelling down**), pas d'une hausse pour les autres.
+**Main finding.** The positive rates for the other three groups rise slightly, to around their base rates. The positive rate for older men **falls sharply** (0.40 → 0.26, well below their base rate of 0.45). The improvement in parity comes mostly from **lowering the rate for the privileged group** (**leveling down**).
 
-### Compromis équité–précision (fairness–accuracy trade-off)
+### The fairness–accuracy trade-off
 
-| Test set | Accuracy | Balanced acc. | Precision | Recall | F1 | ROC AUC | Taux de positifs |
+| Test set | Accuracy | Balanced acc. | Precision | Recall | F1 | ROC AUC | Positive rate |
 |---|---|---|---|---|---|---|---|
-| Classifier | 0,874 | 0,803 | 0,796 | 0,662 | 0,723 | 0,929 | 0,207 |
-| Fair classifier | 0,858 | 0,764 | 0,795 | 0,578 | 0,669 | 0,911 | 0,181 |
+| Classifier | 0.874 | 0.803 | 0.796 | 0.662 | 0.723 | 0.929 | 0.207 |
+| Fair classifier | 0.858 | 0.764 | 0.795 | 0.578 | 0.669 | 0.911 | 0.181 |
 
-Le fair classifier perd 1,6 point d'accuracy, 3,8 points de balanced accuracy et 5,3 points de F1. La precision ne bouge pas, mais le recall baisse : le modèle prédit moins souvent `>50K` et rate plus d'hommes âgés à haut revenu (leurs exemples positifs ne comptent plus que 0,6 fois). **L'équité a un coût en performance**, comme annoncé dans le cours (compromis utilité–équité).
+The fair classifier loses 1.6 points of accuracy, 3.8 points of balanced accuracy, and 5.3 points of F1. Precision stays about the same and recall falls. The model predicts `>50K` less often and misses more high-income older men, whose positive examples now count only 0.6 times. **Greater fairness comes at a cost to performance**, as discussed in the course under the utility–fairness trade-off.
 
-### Conflit entre notions : equal opportunity
+### Where parity conflicts with equal opportunity
 
 | Equal opportunity difference | Classifier | Fair classifier |
 |---|---|---|
-| Age | −0,170 | +0,141 |
-| Sex | −0,132 | +0,181 |
+| Age | −0.170 | +0.141 |
+| Sex | −0.132 | +0.181 |
 
-Après correction, le signe s'inverse : parmi les vrais `>50K`, les jeunes et les femmes sont maintenant **mieux** détectés que les plus âgés et les hommes, et l'écart pour Sex est même plus grand en valeur absolue (0,181 contre 0,132). Améliorer la parité a dégradé l'equal opportunity : c'est l'illustration concrète du résultat d'impossibilité.
+After reweighing, the sign flips. Among people whose true label is `>50K`, the model now **correctly identifies** younger people and women at higher rates than older people and men. The absolute gap for Sex grows from 0.132 to 0.181. The improvement in parity came at the expense of equal opportunity. This illustrates the impossibility result.
 
-## 9. Limites
+## 9. Limitations
 
-- **Un seul découpage**, un seul test set : pas d'intervalle de confiance. Avec 4 525 lignes, un écart de 1 à 2 points n'est pas significatif ; les écarts observés (≈ 10 à 20 points) le sont clairement.
-- **Seuil d'âge à 35 ans** : un autre seuil donnerait d'autres groupes et d'autres écarts (problème des attributs continus et du gerrymandering, vu au cours).
-- **Correction partielle** : une méthode de **post-processing** (un seuil par groupe) atteindrait la parité exacte, mais avec une perte de précision plus grande et un traitement explicitement différent selon le groupe (disparate treatment).
-- **La métrique est un choix de valeurs** : SPD suppose que les écarts dans les étiquettes sont eux-mêmes injustes. Si on les considère légitimes, l'equal opportunity serait plus adaptée.
-- **Le reweighing a besoin des vrais attributs protégés** à l'entraînement. Si ces attributs sont bruités pour protéger la vie privée, les poids sont faux : c'est la question de la section 5.
+- **A single split** yields one test set and no confidence interval. With 4,525 rows, a gap of 1 to 2 points is not significant. The observed gaps (about 10 to 20 points) are clearly significant.
+- **An age threshold of 35** defines the groups. A different threshold would produce different groups and different gaps. The course discusses this issue in connection with continuous attributes and gerrymandering.
+- **Partial mitigation.** A **post-processing** method with one threshold per group would achieve exact parity at a higher cost to accuracy. It would also explicitly treat groups differently (disparate treatment).
+- **The metric reflects a value judgment.** SPD assumes that the gaps in the labels are themselves unfair. If we consider them legitimate, equal opportunity would be more appropriate.
+- **Reweighing requires the true protected attributes** during training. If we add noise to those attributes to protect privacy, the weights will be inaccurate. Section 5 examines this issue.
 
-## 10. Lien avec la section 5 (privacy + fairness)
+## 10. Connection to Section 5 (privacy and fairness)
 
-La section 5 doit utiliser **la même métrique et la même méthode**. Elles sont dans `notebooks/fairness.py` :
+Section 5 must use **the same metric and the same method**. Both are in `notebooks/fairness.py`.
 
 ```python
 from common import DEFAULT_EPSILON, FEATURES, load_data, privatize, split
@@ -231,32 +234,32 @@ from fairness import fit_fair_classifier, statistical_parity
 
 data = load_data()
 p_train, p_val, p_test = split(privatize(data, DEFAULT_EPSILON))
-model = fit_fair_classifier(p_train)                  # poids calculés sur les Age/Sex bruités
+model = fit_fair_classifier(p_train)                  # weights calculated from noisy Age and Sex values
 p_pred = model.predict(p_test[FEATURES])
-statistical_parity(data.loc[p_test.index], p_pred)    # auditeur : vrais Age/Sex
+statistical_parity(data.loc[p_test.index], p_pred)    # auditor uses true Age and Sex values
 ```
 
-Chaque fonction lit Age et Sex dans le tableau qu'on lui passe : on peut donc entraîner sur les valeurs bruitées et auditer avec les vraies.
+Each function reads Age and Sex from the table it receives. We can therefore train on the noisy values and audit with the true values.
 
-## 11. Questions probables et réponses courtes
+## 11. Likely questions and short answers
 
-1. **Qu'est-ce qu'un attribut protégé ?** Une caractéristique sur laquelle la décision ne doit pas discriminer, ici Age et Sex (imposés par l'énoncé).
-2. **Comment avez-vous choisi les groupes privilégiés ?** Ceux qui reçoivent plus souvent `>50K` dans les données : Older et Male. Ce sont aussi les définitions de `common.py`, partagées par toutes les sections.
-3. **Pourquoi la statistical parity difference ?** Le résultat `>50K` est favorable ; SPD mesure si chaque groupe l'obtient au même taux (disparate impact). Elle n'utilise pas les étiquettes, qui contiennent des inégalités historiques ; elle est la cible du reweighing ; et un auditeur peut la calculer facilement.
-4. **Pourquoi pas l'equal opportunity ?** Elle considère les étiquettes comme justes. Sur Adult, les écarts de revenu entre hommes et femmes reflètent en partie une discrimination passée. Nous la donnons quand même comme vérification.
-5. **Que signifie SPD = −0,23 ?** Le groupe non privilégié reçoit la prédiction `>50K` 23 points de pourcentage moins souvent que le groupe privilégié.
-6. **Le classifieur est-il discriminant ?** Au sens de la parité, oui (−0,23 pour Age, −0,19 pour Sex). Il reproduit presque exactement les écarts des vraies étiquettes.
-7. **Pourquoi ne pas simplement retirer Age et Sex des features ?** C'est la fairness through unawareness. D'autres variables (Relationship, Occupation, Hours per week…) sont des **proxies** du groupe ; l'écart resterait en grande partie. De plus, la section 1 utilise ces attributs : le retirer changerait le modèle.
-8. **Comment fonctionne le reweighing ?** Poids $w = P(g)P(y)/P(g,y)$ : on surpondère les combinaisons (groupe, étiquette) sous-représentées par rapport à l'indépendance. Après pondération, le taux de base est le même dans chaque groupe.
-9. **Pourquoi repondérer sur Age × Sex et pas chaque attribut séparément ?** Repondérer sur un seul attribut laisse l'autre presque inchangé (validation : Sex −0,166 si on repondère sur Age seul). Les quatre groupes croisés traitent les deux attributs et leur intersection en même temps.
-10. **Pourquoi utiliser le validation set ?** Pour choisir la variante sans regarder le test set ; le test set ne sert qu'au résultat final.
-11. **Le fair classifier est-il équitable ?** Plus équitable, pas parfaitement : SPD passe de −0,23 à −0,10 (Age), de −0,19 à −0,08 (Sex), de −0,36 à −0,17 (intersection).
-12. **Pourquoi l'écart ne tombe-t-il pas à zéro ?** Le reweighing agit sur les étiquettes d'entraînement, pas sur les prédictions ; le modèle utilise encore Age, Sex et leurs proxies.
-13. **Combien coûte l'équité ?** −1,6 point d'accuracy, −5,3 points de F1 ; le recall baisse de 0,66 à 0,58.
-14. **D'où vient le gain de parité ?** Surtout de la baisse du taux de positifs des hommes âgés (0,40 → 0,26), les autres groupes montent un peu. C'est du « levelling down » : on peut en discuter l'opportunité.
-15. **Pourquoi l'equal opportunity difference change-t-elle de signe ?** Pour égaliser les taux de positifs alors que les taux de base diffèrent, le modèle doit détecter proportionnellement plus de vrais `>50K` dans les groupes non privilégiés. Les notions sont incompatibles quand les taux de base diffèrent (résultat d'impossibilité).
-16. **Comment atteindre une parité exacte ?** En post-processing : un seuil de décision différent par groupe. Mais cela coûte plus en précision et traite explicitement les groupes différemment (disparate treatment), ce qui peut être illégal. Objection possible : nos deux classifieurs reçoivent déjà Age et Sex en entrée ; la différence est qu'un seuil par groupe impose la décision par une règle explicite selon le groupe.
-17. **Quelle bibliothèque avez-vous utilisée ?** AI Fairness 360 (aif360), celle de la séance pratique : `Reweighing` et les métriques de `aif360.sklearn`.
-18. **Quel est le lien avec la vie privée (section 5) ?** Le reweighing et l'audit ont besoin de Age et Sex. En section 5, les poids sont calculés sur des valeurs bruitées (randomized response) et l'auditeur mesure la SPD avec les vraies valeurs, avec les mêmes fonctions.
-19. **Les résultats sont-ils robustes ?** Un seul découpage, pas d'intervalle de confiance. Mais les effets (10 à 20 points) sont bien plus grands que la variation d'échantillonnage attendue sur 4 500 lignes, et le validation set donne les mêmes tendances.
-20. **Équité de groupe ou individuelle ?** De groupe, comme demandé. L'équité individuelle (traiter pareil deux personnes semblables) demanderait une mesure de similarité entre personnes.
+1. **What is a protected attribute?** A characteristic that should not be used to discriminate in a decision. The assignment specifies Age and Sex.
+2. **How did you choose the privileged groups?** We chose the groups with more frequent `>50K` outcomes in the data, Older and Male. All sections use the same definitions from `common.py`.
+3. **Why use statistical parity difference?** The `>50K` outcome is favorable. SPD measures whether each group receives it at the same rate and captures disparate impact. It avoids relying on labels that reflect historical inequalities, measures what reweighing targets, and is easy for an auditor to calculate.
+4. **Why not use equal opportunity?** Equal opportunity treats the labels as fair. In Adult, income gaps between men and women partly reflect past discrimination. We still report this metric as a check.
+5. **What does SPD = −0.23 mean?** The unprivileged group receives the `>50K` prediction 23 percentage points less often than the privileged group.
+6. **Does the classifier discriminate?** By the statistical parity criterion, yes (−0.23 for Age and −0.19 for Sex). It reproduces the gaps in the true labels almost exactly.
+7. **Why not simply remove Age and Sex from the features?** That is fairness through unawareness. Other variables, such as Relationship, Occupation, and Hours per week, are **proxies** for group membership. Much of the gap would remain. Removing Age and Sex would also change the model used in Section 1, which uses both attributes.
+8. **How does reweighing work?** We use the weight $w = P(g)P(y)/P(g,y)$ to give more weight to (group, label) combinations that occur less often than we would expect under independence. After weighting, the base rate is the same in every group.
+9. **What is the advantage of reweighing by Age × Sex over reweighing by each attribute separately?** Reweighing by one attribute leaves the other almost unchanged. For example, on the validation set, SPD for Sex is −0.166 when we reweigh by Age alone. The four intersectional groups address both attributes and their intersection at the same time.
+10. **Why use the validation set?** It lets us choose the reweighing variant independently of the test set. We reserve the test set for the final results.
+11. **Is the fair classifier fair?** It comes closer to parity and still leaves gaps. SPD goes from −0.23 to −0.10 for Age, from −0.19 to −0.08 for Sex, and from −0.36 to −0.17 for the intersection.
+12. **Why doesn't the gap reach zero?** Reweighing changes how much the training labels count. The model still uses Age, Sex, and their proxies to make predictions.
+13. **What does fairness cost in performance?** Accuracy drops by 1.6 points and F1 drops by 5.3 points. Recall falls from 0.66 to 0.58.
+14. **Where does the gain in parity come from?** The positive rate falls for older men (0.40 → 0.26) and rises slightly for the other groups. Most of the gain comes from the drop for older men, a pattern called “leveling down”. We can debate whether that outcome is desirable.
+15. **Why does the equal opportunity difference change sign?** To equalize positive rates when base rates differ, the model has to correctly identify a larger proportion of true `>50K` cases in the unprivileged groups. The definitions are incompatible when base rates differ, as the impossibility result shows.
+16. **How could you achieve exact parity?** We could use post-processing and set a different decision threshold for each group. This costs more in accuracy and explicitly treats groups differently (disparate treatment), which can be illegal. Someone might point out that both classifiers already use Age and Sex as inputs. With group-specific thresholds, an explicit rule determines which threshold applies based on group membership.
+17. **Which library did you use?** AI Fairness 360 (aif360), the library used in the lab. We used `Reweighing` and the metrics from `aif360.sklearn`.
+18. **How does this relate to privacy in Section 5?** Both reweighing and auditing need Age and Sex. In Section 5, we calculate the weights from noisy values produced by randomized response. The auditor measures SPD with the true values, using the same functions.
+19. **Are the results robust?** We use a single split and have no confidence interval. The effects (10 to 20 points) are much larger than the expected sampling variation across 4,500 rows. The validation set shows the same trends.
+20. **Did you use group or individual fairness?** We used group fairness, as required. Individual fairness, which means treating two similar people the same way, would require a measure of how similar people are.

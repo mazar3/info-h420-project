@@ -1,164 +1,164 @@
-# Fiche d'étude — Section 1 : Classification
+# Study notes — Section 1: Classification
 
-Cette fiche prépare la présentation orale de la section 1 et les questions qui suivent. Elle part de zéro. Code : `notebooks/1_classification.ipynb` (et `notebooks/common.py`). Rapport : chapitre 1.
+These notes cover the basics you need for the Section 1 oral presentation and the questions that follow. The code is in `notebooks/1_classification.ipynb` and `notebooks/common.py`. The report covers this material in Chapter 1.
 
-## 1. De quoi parle-t-on ?
+## 1. What are we studying?
 
-### Le jeu de données Adult
+### The Adult dataset
 
-Le jeu de données **Adult** (aussi appelé *Census Income*) vient du recensement américain de 1994. Il a été publié par Becker et Kohavi sur l'**UCI Machine Learning Repository**. C'est un jeu de référence très utilisé pour tester des modèles et, aujourd'hui, pour étudier l'équité (**fairness**).
+The **Adult** dataset, also called *Census Income*, comes from the 1994 U.S. census. Becker and Kohavi published it in the **UCI Machine Learning Repository**. It is a widely used benchmark for testing models and is now also used to study **fairness**.
 
-- 32 561 lignes ; une ligne = une personne.
-- 14 attributs (**features**) : âge, type d'employeur (**Workclass**), diplôme (**Education**), métier (**Occupation**), situation familiale (**Relationship**), origine (**Race**), sexe (**Sex**), gains et pertes en capital (**Capital Gain**, **Capital Loss**), heures travaillées par semaine (**Hours per week**), pays d'origine (**Country**), etc.
-- Une étiquette (**label**) : le revenu annuel est-il supérieur à 50 000 dollars (`>50K`) ou non (`<=50K`) ?
+- 32,561 rows, each representing one person.
+- 14 **features**, including age, employer type (**Workclass**), education level (**Education**), job (**Occupation**), household relationship (**Relationship**), race (**Race**), sex (**Sex**), capital gains and losses (**Capital Gain**, **Capital Loss**), weekly working hours (**Hours per week**), and country of origin (**Country**).
+- One **label** indicating whether annual income is above $50,000 (`>50K`) or at or below that threshold (`<=50K`).
 
-### La tâche : classification binaire supervisée
+### The task of supervised binary classification
 
-- **Apprentissage supervisé** (**supervised learning**) : on apprend à partir d'exemples dont on connaît déjà la bonne réponse (l'étiquette).
-- **Classification** : la réponse est une catégorie, pas un nombre continu (ce serait une régression).
-- **Binaire** : il n'y a que deux classes. On appelle `>50K` la **classe positive** (codée 1) et `<=50K` la **classe négative** (codée 0).
+- **Supervised learning** uses examples for which the correct answer, or label, is already known.
+- **Classification** predicts a category. Predicting a continuous number is a regression task.
+- **Binary** means there are two classes. We call `>50K` the **positive class** (coded as 1) and `<=50K` the **negative class** (coded as 0).
 
-Le modèle reçoit les attributs d'une personne et renvoie une **probabilité** d'appartenir à la classe positive. Si cette probabilité dépasse un **seuil de décision** (**decision threshold**, ici 0,5), il prédit `>50K`.
+The model takes a person's features and returns the **probability** that the person belongs to the positive class. If this probability exceeds the **decision threshold**, set to 0.5 here, it predicts `>50K`.
 
-Ce modèle s'appelle **« the classifier »** dans tout le projet. Les autres sections (durabilité, équité, vie privée, explicabilité) l'étudient ou le comparent à des variantes. Notre section fixe donc la référence.
+Throughout the project, we call this model **“the classifier.”** The other sections (sustainability, fairness, privacy, and explainability) study it or compare it with variants. This section establishes the reference model.
 
-## 2. Le prétraitement (preprocessing)
+## 2. Preprocessing
 
-Le **prétraitement** transforme les données brutes en données utilisables par le modèle. Nous reprenons celui de la séance pratique d'explicabilité du cours. Tout est codé une seule fois dans `common.py` (fonction `load_data()`), pour que toutes les sections utilisent exactement les mêmes données.
+**Preprocessing** prepares the raw data for the model. We use the approach from the course's explainability lab. The code in `common.py` handles the whole process through one function, `load_data()`, so every section uses exactly the same data.
 
-1. **Colonnes supprimées.**
-   - `fnlwgt` : un poids d'échantillonnage du recensement (combien de personnes réelles chaque ligne représente). Il décrit l'enquête, pas la personne.
-   - `Education-Num` : c'est le diplôme sous forme de nombre ; même information que `Education`, donc **redondant**.
-   - `Marital Status` : recoupe fortement `Relationship`.
-2. **Valeurs manquantes.** Elles sont notées `?` (dans Workclass, Occupation et Country). On supprime les 2 399 lignes concernées (7,4 %). Il reste **30 162 lignes**. Hypothèse : ces lignes manquent **au hasard** (**missing at random**). On n'**impute** pas (on ne devine pas la valeur manquante).
-3. **Binarisation de l'âge** (**binarization**), demandée par l'énoncé. L'âge devient `Younger` (≤ 35 ans) ou `Older` (> 35 ans). Pourquoi 35 ? C'est le seuil de la séance pratique, et il est proche de l'**âge médian** (37 ans) : les deux groupes sont donc de taille comparable (13 738 Younger, 16 424 Older). Les sections équité et vie privée ont besoin d'un attribut à deux valeurs : groupe privilégié / non privilégié, et **randomized response** sur deux réponses possibles.
-4. **Discrétisation des heures** (**binning**). `Hours per week` est découpé en 5 intervalles : PartTime (≤ 25), MidTime (26–39), FullTime (40), OverTime (41–55), Excessive (> 55).
-5. **Fusion `Husband`/`Wife` → `Married`** dans `Relationship`. Sinon `Relationship` révélerait directement le sexe, et on ne pourrait pas étudier proprement Sex comme attribut protégé.
-6. **Étiquette** : 1 pour `>50K`, 0 pour `<=50K`.
+1. **Dropped columns.**
+   - `fnlwgt` is a census sampling weight that tells us how many people each row represents. It is a feature of the survey design.
+   - `Education-Num` represents education level as a number. It contains the same information as `Education`, so it is **redundant**.
+   - `Marital Status` overlaps substantially with `Relationship`.
+2. **Missing values.** The dataset marks missing values with `?` in Workclass, Occupation, and Country. We drop the 2,399 affected rows (7.4%), leaving **30,162 rows**. We assume that the values are **missing at random**. Dropping these rows avoids **imputation**, which would fill in estimates for the missing values.
+3. **Age binarization** is required by the assignment. Age becomes `Younger` (≤ 35 years) or `Older` (> 35 years). Why 35? It is the cutoff used in the lab and is close to the **median age** of 37. The resulting groups are similar in size (13,738 Younger and 16,424 Older). The fairness section needs two values to define the privileged and unprivileged groups. The privacy section needs two possible answers for **randomized response**.
+4. **Binning working hours.** We split `Hours per week` into 5 bins: PartTime (≤ 25), MidTime (26–39), FullTime (40), OverTime (41–55), and Excessive (> 55).
+5. **Merging `Husband`/`Wife` → `Married`** in `Relationship`. The original `Relationship` categories directly reveal sex. Merging them lets us study Sex as a protected attribute without that direct proxy.
+6. **Label.** We use 1 for `>50K` and 0 for `<=50K`.
 
-### L'encodage one-hot (one-hot encoding)
+### One-hot encoding
 
-Un modèle travaille avec des nombres. Pour une variable **catégorielle** (**categorical**) comme `Race`, on crée une colonne binaire par valeur possible : `Race_White`, `Race_Black`, etc. Pour une personne, une seule de ces colonnes vaut 1, les autres 0. On n'utilise pas un simple numéro (White = 1, Black = 2…), car cela inventerait un ordre qui n'existe pas.
+A model takes numbers as input. For a **categorical** variable such as `Race`, we create a binary column for every possible value, such as `Race_White` and `Race_Black`. For each person, exactly one of these columns is 1 and the others are 0. Assigning numbers directly (White = 1, Black = 2, and so on) would impose an artificial order on the categories.
 
-Le modèle utilise **11 attributs** : 9 catégoriels, encodés en one-hot (97 colonnes binaires), et 2 **numériques** (Capital Gain, Capital Loss), passés tels quels (**passthrough**). Le modèle reçoit donc 99 colonnes en entrée.
+The model uses **11 features**. One-hot encoding turns the 9 categorical features into 97 binary columns. We use **passthrough** to keep the 2 **numerical** features (Capital Gain and Capital Loss) as they are. The model therefore receives 99 input columns.
 
-### Déséquilibre des classes (class imbalance)
+### Class imbalance
 
-Seulement **24,9 %** des personnes gagnent plus de 50K : environ 1 sur 4. Les classes sont **déséquilibrées** (**imbalanced**). Conséquence importante pour l'évaluation (voir section 5).
+Only **24.9%** of people earn more than 50K, or about 1 in 4. The classes are **imbalanced**, which matters when we evaluate the model (see Section 5).
 
-Le **taux de base** (**base rate**, la part de `>50K`) diffère aussi selon les groupes :
+The **base rate**, or share of people in the `>50K` class, also varies across groups.
 
-| Groupe | Lignes | Part de `>50K` |
+| Group | Rows | Share of `>50K` |
 |---|---|---|
-| Older | 16 424 | 35,7 % |
-| Younger | 13 738 | 12,0 % |
-| Male | 20 380 | 31,4 % |
-| Female | 9 782 | 11,4 % |
+| Older | 16,424 | 35.7% |
+| Younger | 13,738 | 12.0% |
+| Male | 20,380 | 31.4% |
+| Female | 9,782 | 11.4% |
 
-Ces écarts existent déjà dans les données, avant tout modèle. Ils sont le point de départ de la section équité.
+These gaps are already present in the data before we train any model. They are the starting point for the fairness section.
 
-## 3. Le découpage train / validation / test
+## 3. The training, validation, and test split
 
-On découpe les données en trois ensembles disjoints (fonction `split()`) :
+We use the `split()` function to divide the data into three non-overlapping sets.
 
-| Ensemble | Part | Lignes | Rôle |
+| Set | Share | Rows | Purpose |
 |---|---|---|---|
-| **Training set** | 70 % | 21 113 | entraîner le modèle |
-| **Validation set** | 15 % | 4 524 | vérifier / choisir des réglages |
-| **Test set** | 15 % | 4 525 | mesurer la performance finale |
+| **Training set** | 70% | 21,113 | Train the model |
+| **Validation set** | 15% | 4,524 | Check performance and choose settings |
+| **Test set** | 15% | 4,525 | Measure final performance |
 
-Pourquoi trois ensembles ? Un modèle évalué sur ses propres données d'entraînement paraît meilleur qu'il ne l'est : il peut les avoir « apprises par cœur ». C'est le **surapprentissage** (**overfitting**). Le test set n'est jamais vu pendant l'entraînement ni pendant les choix de réglages. Il donne donc une estimation honnête de la performance sur de nouvelles personnes (**généralisation**). Le validation set sert à faire des choix (hyperparamètres, seuil, méthode de mitigation) sans « consommer » le test set.
+Why use three sets? A model can look better when evaluated on its training data because it may have memorized the examples. This is **overfitting**. We reserve the test set for final evaluation and keep it separate from training and decisions about settings. This gives us a fair estimate of how well the model performs on new people, known as **generalization**. We use the validation set to make choices about hyperparameters, thresholds, or mitigation methods while keeping the test set available for final evaluation.
 
-- **Stratification** (**stratified split**) : le découpage garde la même proportion de `>50K` (24,9 %) dans les trois ensembles. Sans cela, avec un label déséquilibré, un ensemble pourrait avoir par hasard un peu plus ou moins de positifs, et les scores seraient moins comparables.
-- **Graine aléatoire fixe** (**random seed** = 1234) : le découpage est **reproductible** ; tout le monde obtient les mêmes lignes.
-- Le découpage dépend seulement de l'index des lignes et du label. Le jeu de données privatisé de la section vie privée (Age et Sex bruités) est donc découpé exactement en les mêmes lignes. Les comparaisons entre sections sont équitables.
+- **Stratified split.** The split keeps the same proportion of `>50K` (24.9%) in all three sets. With an imbalanced label, an unstratified split could give one set more or fewer positives by chance, making the scores harder to compare.
+- **Fixed random seed** (1234). The split is **reproducible**, so everyone gets the same rows.
+- The split depends only on the row index and the label. The privacy section adds noise to Age and Sex, so its privatized dataset has exactly the same rows in each set. This makes comparisons between sections fair.
 
-## 4. Le modèle : gradient boosting
+## 4. The gradient boosting model
 
-Le classifier est un **`Pipeline`** scikit-learn en deux étapes : (1) l'encodage one-hot, (2) un **`HistGradientBoostingClassifier`**. Le pipeline applique automatiquement le même prétraitement à l'entraînement et à la prédiction.
+The classifier is a scikit-learn **`Pipeline`** with two steps: (1) one-hot encoding and (2) a **`HistGradientBoostingClassifier`**. The pipeline automatically applies the same preprocessing during training and prediction.
 
-### Intuition
+### How it works
 
-- Un **arbre de décision** (**decision tree**) pose une suite de questions simples (« Capital Gain > 7 000 ? », « Relationship = Married ? ») et aboutit à une prédiction. Un petit arbre seul est un modèle faible.
-- Le **boosting** combine beaucoup de petits arbres **en série**. Chaque nouvel arbre est entraîné pour corriger les erreurs que font les arbres précédents. Techniquement, il suit le **gradient** de la fonction de perte (**loss**), ici la **log-loss** : d'où le nom **gradient boosting** (Friedman, 2001).
-- **Histogram-based** : les valeurs d'entrée sont d'abord regroupées en intervalles (histogrammes). L'entraînement est beaucoup plus rapide, comme dans LightGBM.
-- La sortie est un score converti en probabilité de `>50K`.
+- A **decision tree** makes a prediction by asking a series of simple questions, such as “Capital Gain > 7,000?” or “Relationship = Married?” A small tree on its own is a weak model.
+- **Boosting** combines many small trees **in sequence**. Each new tree learns to correct the errors made by the previous trees. Technically, it follows the **gradient** of the **loss** function, which here is **log-loss**. This gives **gradient boosting** its name (Friedman, 2001).
+- **Histogram-based training.** The algorithm first groups input values into bins (histograms). This makes training much faster, as in LightGBM.
+- The model produces a score and converts it into the probability of `>50K`.
 
-C'est un modèle **ensembliste** (**ensemble**) très performant sur les données tabulaires. Il n'est pas directement interprétable : la section explicabilité le traite comme une **boîte noire** (**black box**).
+This **ensemble** model performs very well on tabular data. Because its predictions are hard to interpret directly, the explainability section treats it as a **black box**.
 
-### Réglages
+### Model settings
 
-- **Hyperparamètres** (choisis avant l'entraînement, pas appris) : au plus 300 arbres (`max_iter=300`), profondeur maximale 5 (`max_depth=5`). Ce sont ceux de la séance pratique ; nous ne les avons pas optimisés (pas de **hyperparameter tuning**). L'énoncé demande seulement d'entraîner un classifier.
-- **Early stopping** : avec plus de 10 000 lignes, scikit-learn met de côté 10 % du training set en interne. Il arrête d'ajouter des arbres quand la perte sur cette partie ne baisse plus. Ici l'entraînement s'arrête à **227 arbres**. C'est une protection automatique contre le surapprentissage.
+- We set **hyperparameters** before training. We use the lab's settings: up to 300 trees (`max_iter=300`) and a maximum depth of 5 (`max_depth=5`). We skip **hyperparameter tuning** because the assignment only asks us to train a classifier.
+- **Early stopping.** With more than 10,000 rows, scikit-learn internally sets aside 10% of the training set. It stops adding trees when the loss on this portion stops decreasing. Here, training stops at **227 trees**. This automatically helps prevent overfitting.
 
-### Usage du validation set
+### How we use the validation set
 
-Nous ne faisons pas d'optimisation. Nous utilisons le validation set pour **une vérification** : comparer les scores train et validation. L'écart est faible (accuracy 0,876 contre 0,865 ; F1 0,727 contre 0,707). Le modèle ne surapprend donc pas beaucoup. Le validation set reste disponible pour les sections suivantes (par exemple pour choisir une mitigation d'équité).
+We keep the settings fixed and use the validation set for **one check**: comparing the training and validation scores. The gaps are small (accuracy is 0.876 versus 0.865, and F1 is 0.727 versus 0.707). This indicates little overfitting. The validation set remains available for the following sections, for example to choose a fairness mitigation method.
 
-## 5. Les métriques et nos résultats
+## 5. Metrics and results
 
-### La matrice de confusion (confusion matrix)
+### Confusion matrix
 
-Sur le test set (4 525 personnes) :
+The test set contains 4,525 people.
 
-| | Prédit `<=50K` | Prédit `>50K` |
+| | Predicted `<=50K` | Predicted `>50K` |
 |---|---|---|
-| **Vrai `<=50K`** | **TN** = 3 208 | **FP** = 191 |
-| **Vrai `>50K`** | **FN** = 381 | **TP** = 745 |
+| **Actual `<=50K`** | **TN** = 3,208 | **FP** = 191 |
+| **Actual `>50K`** | **FN** = 381 | **TP** = 745 |
 
-- **TP** (**true positive**) : gagne > 50K, prédit > 50K.
-- **TN** (**true negative**) : gagne ≤ 50K, prédit ≤ 50K.
-- **FP** (**false positive**) : prédit > 50K à tort.
-- **FN** (**false negative**) : gagne > 50K, mais le modèle ne le voit pas.
+- **TP** (**true positive**). The person earns > 50K and the model predicts > 50K.
+- **TN** (**true negative**). The person earns ≤ 50K and the model predicts ≤ 50K.
+- **FP** (**false positive**). The model incorrectly predicts > 50K.
+- **FN** (**false negative**). The person earns > 50K and the model misses them.
 
-### Les métriques
+### Metrics
 
-- **Accuracy** = (TP + TN) / total : part de prédictions correctes. **0,8736**.
-- **Precision** = TP / (TP + FP) : parmi les personnes prédites `>50K`, combien le sont vraiment ? **0,796** (8 sur 10).
-- **Recall** (sensibilité, **true positive rate**) = TP / (TP + FN) : parmi les vraies `>50K`, combien le modèle en trouve ? **0,662** : il en rate environ un tiers (381 sur 1 126).
-- **F1-score** : moyenne harmonique de precision et recall, F1 = 2·P·R / (P + R). Elle est élevée seulement si les deux le sont. **0,723**.
-- **Balanced accuracy** : moyenne du recall des deux classes. Elle neutralise le déséquilibre. **0,803**.
-- **ROC AUC** : la **courbe ROC** trace le true positive rate en fonction du **false positive rate** pour tous les seuils possibles. L'**AUC** (aire sous la courbe) est la probabilité qu'une personne `>50K` tirée au hasard reçoive un score plus élevé qu'une personne `<=50K` tirée au hasard. 0,5 = hasard, 1 = parfait. Elle ne dépend pas du seuil 0,5. **0,929**.
+- **Accuracy** = (TP + TN) / total. The share of correct predictions is **0.8736**.
+- **Precision** = TP / (TP + FP). Of the people predicted to earn `>50K`, how many actually do? **0.796**, or 8 out of 10.
+- **Recall** (sensitivity, or the **true positive rate**) = TP / (TP + FN). Of the people who actually earn `>50K`, how many does the model identify? **0.662**. It misses about a third (381 out of 1,126).
+- **F1-score** is the harmonic mean of precision and recall. F1 = 2·P·R / (P + R). It is high only when both precision and recall are high. Our score is **0.723**.
+- **Balanced accuracy** averages the recall for the two classes. This accounts for class imbalance. Our score is **0.803**.
+- **ROC AUC** summarizes the **ROC curve**, which plots the true positive rate against the **false positive rate** for all possible thresholds. The **AUC**, or area under the curve, is the probability that a randomly selected person in the `>50K` class receives a higher score than a randomly selected person in the `<=50K` class. An AUC of 0.5 corresponds to chance and 1 is perfect. The AUC is independent of the 0.5 decision threshold. Our score is **0.929**.
 
-### Pourquoi une baseline ?
+### Why use a baseline?
 
-Avec 75 % de `<=50K`, un modèle trivial qui répond toujours `<=50K` (**majority-class baseline**, `DummyClassifier`) obtient déjà **0,751** d'accuracy. Mais son recall, sa precision et son F1 valent 0, et son AUC 0,5. L'accuracy seule est donc trompeuse sur un label déséquilibré. Il faut la comparer à cette baseline et regarder aussi precision, recall, F1 et AUC.
+With 75% of people in the `<=50K` class, a simple model that always predicts `<=50K` (the **majority-class baseline**, implemented with `DummyClassifier`) already reaches **0.751** accuracy. Its recall, precision, and F1 are all 0, and its AUC is 0.5. Accuracy alone can therefore be misleading when the label is imbalanced. We compare it with the baseline and also look at precision, recall, F1, and AUC.
 
-### Lecture de nos résultats
+### Interpreting our results
 
 | | Accuracy | Bal. acc. | Precision | Recall | F1 | ROC AUC |
 |---|---|---|---|---|---|---|
-| Classifier, train | 0,8755 | 0,8058 | 0,7995 | 0,6670 | 0,7273 | 0,9354 |
-| Classifier, validation | 0,8647 | 0,7950 | 0,7666 | 0,6563 | 0,7072 | 0,9233 |
-| **Classifier, test** | **0,8736** | **0,8027** | **0,7959** | **0,6616** | **0,7226** | **0,9291** |
-| Baseline, test | 0,7512 | 0,5000 | 0 | 0 | 0 | 0,5000 |
+| Classifier, training | 0.8755 | 0.8058 | 0.7995 | 0.6670 | 0.7273 | 0.9354 |
+| Classifier, validation | 0.8647 | 0.7950 | 0.7666 | 0.6563 | 0.7072 | 0.9233 |
+| **Classifier, test** | **0.8736** | **0.8027** | **0.7959** | **0.6616** | **0.7226** | **0.9291** |
+| Baseline, test | 0.7512 | 0.5000 | 0 | 0 | 0 | 0.5000 |
 
-Message à retenir : le classifier gagne **12 points d'accuracy** sur la baseline et classe très bien les personnes (AUC 0,93). Ses erreurs sont **asymétriques** : il se trompe rarement quand il dit `>50K` (191 FP), mais il manque beaucoup de vrais `>50K` (381 FN). Avec le seuil par défaut 0,5 et une classe positive minoritaire, il penche vers la classe majoritaire. Baisser le seuil augmenterait le recall mais diminuerait la precision : c'est un **compromis** (**trade-off**). Le score de test 0,8736 est très proche de celui de la séance pratique (0,866). C'est la référence des sections suivantes.
+The classifier improves on the baseline by **12 percentage points in accuracy** and ranks people very well (AUC 0.93). Its errors are **asymmetric**. It is rarely wrong when it predicts `>50K` (191 FP) and misses many people who actually earn `>50K` (381 FN). With a default threshold of 0.5 and a minority positive class, it tends to favor the majority class. Lowering the threshold would give us higher recall at the cost of lower precision. This is a **trade-off**. The test accuracy of 0.8736 is very close to the lab's result of 0.866. It serves as the reference for the following sections.
 
-## 6. Limites
+## 6. Limitations
 
-- **Lignes supprimées** : si les valeurs manquantes ne sont pas aléatoires (par exemple plus fréquentes dans certains groupes), on introduit un **biais de sélection**.
-- **Seuils arbitraires** : le seuil d'âge (35) et les intervalles d'heures viennent de la séance pratique, pas d'une étude des données. Binariser l'âge perd de l'information.
-- **Une seule estimation** : un seul découpage, sans intervalle de confiance ni validation croisée (**cross-validation**). Le score varierait un peu avec une autre graine.
-- **Pas d'optimisation** des hyperparamètres ni du seuil de décision.
-- **Attributs sensibles en entrée** : Age, Sex et Race sont utilisés par le modèle. Une bonne performance globale ne dit rien de l'équité entre groupes (section équité).
-- **Données anciennes** (1994, États-Unis) : le seuil de 50K et les relations entre attributs ne représentent pas la situation actuelle.
+- **Dropped rows.** If the missing values are non-random, for example if they occur more often in certain groups, dropping the rows introduces **selection bias**.
+- **Arbitrary thresholds.** The age cutoff (35) and the working-hour bins come from the lab. They were set without analyzing the data. Converting age to two categories loses information.
+- **A single estimate.** We use one split, with no confidence interval or **cross-validation**. The score would vary slightly with a different seed.
+- **No tuning** of the hyperparameters or the decision threshold.
+- **Sensitive attributes as inputs.** The model uses Age, Sex, and Race. Group fairness needs to be assessed separately from overall performance, as we do in the fairness section.
+- **Old data** (United States, 1994). The 50K threshold and the relationships between features reflect conditions at the time.
 
-## 7. Questions probables et réponses courtes
+## 7. Likely questions and short answers
 
-1. **Pourquoi binariser l'âge ?** L'énoncé le demande. Les sections équité et vie privée ont besoin d'un attribut à deux valeurs (groupe privilégié, randomized response binaire).
-2. **Pourquoi 35 ans ?** Seuil de la séance pratique du cours ; proche de l'âge médian (37), donc deux groupes de taille comparable (45 % / 55 %).
-3. **Pourquoi fusionner Husband et Wife ?** Ces valeurs révèlent le sexe. Sans fusion, Relationship serait un **proxy** direct de Sex.
-4. **Pourquoi supprimer `fnlwgt` ?** C'est un poids d'échantillonnage de l'enquête, pas une caractéristique de la personne.
-5. **Pourquoi supprimer les lignes avec `?` au lieu d'imputer ?** Simplicité et cohérence avec le cours ; seulement 7,4 % des lignes. Limite : biais possible si ce n'est pas aléatoire.
-6. **Pourquoi un validation set si on n'optimise rien ?** L'énoncé le demande. Il sert ici à vérifier l'absence de surapprentissage, et il reste disponible pour les choix des sections suivantes sans toucher au test set.
-7. **Qu'est-ce que la stratification ?** Garder la même proportion de `>50K` dans train, validation et test (24,9 % partout).
-8. **Pourquoi le gradient boosting ?** Modèle de la séance pratique, très performant sur les données tabulaires, rapide, et il gère bien un mélange de variables. Les autres sections réutilisent exactement ce modèle.
-9. **Le modèle surapprend-il ?** Peu : train 0,876, validation 0,865, test 0,874. L'early stopping limite aussi le surapprentissage.
-10. **Pourquoi ne pas se contenter de l'accuracy ?** Le label est déséquilibré : la baseline « toujours `<=50K` » a déjà 75 % d'accuracy. Precision, recall, F1 et AUC montrent ce que fait le modèle sur la classe minoritaire.
-11. **Que signifie une AUC de 0,93 ?** Dans 93 % des paires (une personne `>50K`, une personne `<=50K`), le modèle donne un score plus élevé à la personne `>50K`.
-12. **Quelle est la principale faiblesse ?** Le recall (0,66) : un tiers des hauts revenus ne sont pas détectés. On pourrait baisser le seuil, au prix de plus de faux positifs.
-13. **Pourquoi l'early stopping s'arrête à 227 arbres et pas 300 ?** La perte sur les 10 % mis de côté ne s'améliorait plus ; ajouter des arbres n'apportait rien.
-14. **Les résultats sont-ils reproductibles ?** Oui : graine fixe (1234) pour le découpage et pour le modèle ; tout le code est dans `common.py` et le notebook.
-15. **Le modèle est-il équitable ?** Cette section ne le mesure pas. Les taux de base diffèrent déjà fortement (35,7 % contre 12,0 % selon l'âge, 31,4 % contre 11,4 % selon le sexe) ; la section équité l'étudie.
-16. **Pourquoi les scores de validation sont-ils un peu plus bas que ceux du test ?** Variation normale d'échantillonnage entre deux ensembles de 4 500 lignes ; l'écart (environ 1 point) n'est pas significatif.
+1. **Why convert age into two categories?** The assignment requires it. The fairness and privacy sections need an attribute with two possible values to define the privileged group and use binary randomized response.
+2. **Why 35 years?** The course lab uses that cutoff. It is close to the median age of 37, so the two groups are similar in size (45% / 55%).
+3. **Why merge Husband and Wife?** These values reveal sex. Without the merge, Relationship would be a direct **proxy** for Sex.
+4. **Why drop `fnlwgt`?** It is a sampling weight that describes the survey design.
+5. **Why drop rows with `?` instead of imputing values?** It is simple, follows the course approach, and affects only 7.4% of the rows. If values are missing non-randomly, dropping those rows may introduce bias.
+6. **Why use a validation set if we skip tuning?** The assignment requires one. We use it here to check for overfitting. Later sections can use it to make choices while keeping the test set for final evaluation.
+7. **What is stratification?** Keeping the same proportion of `>50K` in the training, validation, and test sets (24.9% in each).
+8. **Why use gradient boosting?** It is the model used in the lab. It performs very well on tabular data, runs quickly, and handles a mix of variable types. The other sections reuse exactly the same model.
+9. **Does the model overfit?** Only slightly. Accuracy is 0.876 on the training set, 0.865 on the validation set, and 0.874 on the test set. Early stopping also limits overfitting.
+10. **Why do we need metrics beyond accuracy?** With an imbalanced label, the baseline that always predicts `<=50K` already reaches 75% accuracy. Precision, recall, F1, and AUC show how the model handles the minority class.
+11. **What does an AUC of 0.93 mean?** In 93% of randomly selected pairs with one person from `>50K` and one from `<=50K`, the model gives the higher score to the person in the `>50K` class.
+12. **What is the main weakness?** Recall is 0.66. The model misses a third of high earners. Lowering the threshold could improve recall at the cost of more false positives.
+13. **Why does early stopping end training at 227 trees instead of 300?** The loss on the 10% set aside for early stopping had stopped improving. Adding trees gave no further benefit.
+14. **Are the results reproducible?** Yes. We use a fixed seed (1234) for both the split and the model. All the code is in `common.py` and the notebook.
+15. **Is the model fair?** The fairness section assesses that. The base rates already differ substantially (35.7% versus 12.0% by age and 31.4% versus 11.4% by sex).
+16. **Why are the validation scores slightly below the test scores?** This is normal sampling variation between two sets of about 4,500 rows. The difference of about 1 percentage point is insignificant.
