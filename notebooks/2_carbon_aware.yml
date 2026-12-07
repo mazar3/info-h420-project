@@ -1,0 +1,960 @@
+name: carbon-aware-training
+description: Provider SCI of one training run of the classifier, shifted in time and
+  location
+initialize:
+  plugins:
+    operational-carbon:
+      method: Multiply
+      path: builtin
+      config:
+        input-parameters:
+        - energy
+        - grid/carbon-intensity
+        output-parameter: carbon-operational
+    embodied-carbon:
+      method: SciEmbodied
+      path: builtin
+      config:
+        baseline-emissions: 90000.0
+        lifespan: 126230400.0
+    total-carbon:
+      method: Sum
+      path: builtin
+      config:
+        input-parameters:
+        - carbon-operational
+        - embodied-carbon
+        output-parameter: carbon
+    sci:
+      method: Sci
+      path: builtin
+      config:
+        functional-unit: runs
+tree:
+  children:
+    Poland:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 624.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 631.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 612.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 598.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 594.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 567.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 550.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 506.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 455.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 415.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 373.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 369.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 357.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 333.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 329.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 349.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 385.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 458.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 524.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 561.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 578.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 561.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 532.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 511.3
+        time: 1.2773545458299986
+        runs: 1
+    Germany:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 301.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 307.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 328.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 329.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 326.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 327.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 304.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 280.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 240.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 169.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 142.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 138.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 136.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 135.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 133.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 132.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 147.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 202.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 273.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 309.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 326.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 339.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 347.2
+        time: 1.2773545458299986
+        runs: 1
+    Belgium:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 121.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 125.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 131.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 134.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 133.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 139.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 130.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 120.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 110.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 95.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 88.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 86.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 88.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 85.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 94.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 103.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 131.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 127.6
+        time: 1.2773545458299986
+        runs: 1
+    United Kingdom:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 63.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 65.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 60.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 62.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 77.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 96.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 110.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 111.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 105.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 98.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 86.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 83.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 98.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 146.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 156.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 161.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 156.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 142.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 114.0
+        time: 1.2773545458299986
+        runs: 1
+    Sweden:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 28.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 32.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 33.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 33.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 32.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 28.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.0
+        time: 1.2773545458299986
+        runs: 1
+    France:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 19.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 22.0
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 23.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 22.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 21.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+    Belgium yearly average:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-01-01T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 149.82000000000002
+        time: 1.2773545458299986
+        runs: 1
