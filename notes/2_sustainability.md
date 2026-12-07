@@ -95,7 +95,7 @@ Il s'agit de faire plus de calcul quand et où l'électricité est propre :
 - **Problème 1 : pas de capteur de puissance accessible.** Sur un Mac Apple Silicon, CodeCarbon ne peut pas lire les capteurs sans droits administrateur. Il estime donc la puissance CPU = (charge CPU) × (puissance de référence), et ajoute un modèle de RAM (3 W ici).
 - **Problème 2 : quelle puissance de référence ?** Apple ne publie pas de **TDP** (**Thermal Design Power**) pour la M4. Nous prenons **20 W**, la limite de puissance en pointe (**PL2**) mesurée par Notebookcheck sur ce laptop, qui est aussi la valeur de la table de CodeCarbon pour la M4. Le notebook du cours utilisait 30 W, mais pour une M1 Pro. La limite soutenue (**PL1**) de ce laptop sans ventilateur n'est que d'environ 8 W : notre $E$ est donc plutôt une **estimation haute**.
 - **Problème 3 : d'autres programmes tournaient sur le laptop.** Nous utilisons `tracking_mode="process"` : CodeCarbon ne compte que le temps CPU de **notre** processus Python, pas celui des autres programmes.
-- **Problème 4 : des tâches trop courtes.** Un entraînement dure environ 1 s et une passe d'inférence environ 20 ms. CodeCarbon échantillonne la puissance périodiquement et une seule exécution serait trop bruitée. Comme demandé, on mesure donc **100 boucles** sous un seul tracker et on divise le total par 100. On fait d'abord un entraînement d'échauffement (**warm-up**), non mesuré, qui fournit aussi le modèle utilisé pour l'inférence.
+- **Problème 4 : des tâches trop courtes.** Un entraînement dure environ 1 s et une passe d'inférence environ 25 ms. CodeCarbon échantillonne la puissance périodiquement et une seule exécution serait trop bruitée. Comme demandé, on mesure donc **100 boucles** sous un seul tracker et on divise le total par 100. On fait d'abord un entraînement d'échauffement (**warm-up**), non mesuré, qui fournit aussi le modèle utilisé pour l'inférence.
 - Ce qu'on mesure : **entraînement** = `make_classifier().fit(...)` sur 21 113 lignes ; **inférence** = `model.predict(...)` sur les 4 525 lignes de test.
 
 ### Étape 2 — Choisir I, M et R
@@ -136,7 +136,7 @@ Le calcul est fait en Python (fonction `sci_terms`), exactement selon la formule
 Comment le lire :
 
 - **Ordre de grandeur** : un entraînement émet environ **2 milligrammes** de CO2e. C'est négligeable en absolu (il faut environ 550 entraînements pour atteindre 1 gramme).
-- **M ≈ 50 %** du score : le réseau belge est assez propre et le laptop est un petit appareil utilisé brièvement. La fabrication du laptop compte donc autant que l'électricité.
+- **M ≈ 50 %** du score : le laptop consomme peu (environ 17 W) sur un réseau assez propre. Son « débit » opérationnel (17 W × 149,82 g/kWh ≈ 0,7 mg/s) est proche de son « débit » incorporé (TE/EL = 90 kg / 4 ans ≈ 0,7 mg/s). La fabrication du laptop compte donc autant que l'électricité, quelle que soit la durée du calcul (O et M sont tous deux proportionnels au temps).
 - **Point de bascule** (**crossover**) : 1 entraînement ≈ **210 000 prédictions**. Si le modèle sert plus de prédictions que cela, l'inférence domine son empreinte sur son cycle de vie. C'est typique en production.
 - **Variabilité** : 4 exécutions du notebook ont donné un SCI d'entraînement entre 1,31 et 1,83 mg et un SCI d'inférence entre 0,0053 et 0,0088 mg. L'ordre de grandeur et la part de $M$ (44 à 50 %) sont stables.
 
@@ -153,7 +153,7 @@ Comment le lire :
 
 Trois messages à retenir :
 
-1. **Décalage temporel.** En Belgique, passer de 6 h UTC (pointe du matin, pas de soleil) à 16 h UTC (pic solaire) réduit $I$ de 39 %, mais le SCI seulement de 19 %, car $M$ ne change pas. Le gain est plus grand quand le réseau varie beaucoup dans la journée (Allemagne, 43 %) et quasi nul en France et en Suède, déjà propres toute la journée. La meilleure heure dépend du réseau : l'après-midi pour les réseaux solaires, la nuit pour le Royaume-Uni (éolien).
+1. **Décalage temporel.** En Belgique, passer de 6 h UTC (pointe du matin, encore peu de solaire) à 16 h UTC (fin du creux de l'après-midi, avec solaire et éolien) réduit $I$ de 39 %, mais le SCI seulement de 19 %, car $M$ ne change pas. Le gain est plus grand quand le réseau varie beaucoup dans la journée (Allemagne, 43 %) et quasi nul en France et en Suède, déjà propres toute la journée. La meilleure heure dépend du réseau : l'après-midi pour les réseaux solaires, la nuit pour le Royaume-Uni (éolien).
 2. **Décalage spatial.** Entraîner sur le réseau français ou suédois réduit le SCI de 36 % et 34 % par rapport à la Belgique. Combiner les deux leviers (France à sa meilleure heure contre Belgique à sa pire heure) donne −42 %.
 3. **Le plancher du carbone incorporé** (**embodied carbon floor**). De la Belgique à la France, $O$ baisse de 81 % (0,722 → 0,140 mg), mais $M$ = 0,911 mg reste fixe. Sur un réseau propre, $M$ représente plus de 80 % du SCI : aucun décalage ne peut descendre sous ce plancher. Pour le baisser, il faut agir sur le matériel : réduire le temps de calcul (TiR), garder la machine plus longtemps (EL) ou mieux la partager (RR/ToR).
 
@@ -175,7 +175,7 @@ La figure du rapport (`report/figures/2_carbon_aware.pdf`) montre (a) le SCI heu
 Parce que SCI for AI sépare celui qui entraîne (Provider) de celui qui utilise le modèle (Consumer). Ils n'ont pas les mêmes leviers, et l'entraînement se fait une fois alors que l'inférence se répète.
 
 **Q2. Pourquoi moyenner sur 100 boucles ?**
-Une exécution dure 1 s (entraînement) ou 20 ms (inférence). CodeCarbon échantillonne périodiquement et le démarrage ajoute du bruit. Sur 100 boucles, la mesure est plus stable ; on divise ensuite par 100.
+Une exécution dure environ 1 s (entraînement) ou 25 ms (inférence). CodeCarbon échantillonne périodiquement et le démarrage ajoute du bruit. Sur 100 boucles, la mesure est plus stable ; on divise ensuite par 100.
 
 **Q3. Pourquoi `tracking_mode="process"` ?**
 D'autres programmes tournaient sur la machine. En mode « machine », leur consommation aurait été attribuée à notre classifieur. En mode « processus », seul le temps CPU de notre processus compte.
@@ -196,13 +196,13 @@ C'est un service qui interroge des fournisseurs commerciaux (WattTime, Electrici
 Pour chaque pays et chaque heure, il prend $E$, $I$ et $TiR$, puis enchaîne quatre plugins : `Multiply` ($O$), `SciEmbodied` ($M$), `Sum` ($O+M$) et `Sci` (÷ $R$). Un composant de contrôle retrouve le même SCI que le calcul Python.
 
 **Q9. Le décalage carbon-aware vaut-il la peine ici ?**
-En pourcentage oui (jusqu'à −42 %), en absolu non : on parle de 1 mg de CO2e par entraînement. Le raisonnement compte pour de gros modèles ou des tâches répétées des milliers de fois.
+En pourcentage oui (jusqu'à −42 %), en absolu non : le SCI est d'environ 1,8 mg de CO2e par entraînement et le gain de moins de 1 mg. Le raisonnement compte pour de gros modèles ou des tâches répétées des milliers de fois.
 
 **Q10. Quels sont les compromis (trade-offs) du carbon-aware scheduling ?**
 Attendre retarde le résultat ; ce n'est possible que pour des tâches flexibles (entraînement), pas pour l'inférence en temps réel. Changer de région ajoute le transfert des données, des contraintes de protection des données personnelles (Adult contient des données personnelles) et un autre matériel. Il faut aussi des prévisions de $I$, qui peuvent se tromper. Enfin, le gain est plafonné par $M$.
 
 **Q11. Pourquoi l'après-midi est-il plus propre que la nuit en Belgique ?**
-Le 15 mai, le solaire produit beaucoup en journée. La nuit, il n'y a pas de solaire et le gaz couvre une plus grande part. Au Royaume-Uni, plus éolien, c'est l'inverse ce jour-là.
+Le 15 mai, le solaire (avec l'éolien de l'après-midi) crée un creux d'intensité entre environ 11 h et 16 h UTC. La nuit, il n'y a pas de solaire et les centrales fossiles (gaz) couvrent une plus grande part. Au Royaume-Uni, plus éolien, c'est l'inverse ce jour-là.
 
 **Q12. Comment réduire davantage le SCI ?**
 Réduire $E$ et $TiR$ : un modèle plus simple, moins d'itérations, ou entraîner moins souvent. Réduire $M$ : garder le matériel plus longtemps, partager les machines. Réduire $I$ : décaler dans le temps ou l'espace. Les compensations carbone ne comptent pas.
