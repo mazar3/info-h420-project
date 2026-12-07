@@ -1,0 +1,3296 @@
+name: carbon-aware-training
+description: Provider SCI of one training run of the classifier, shifted in time and
+  location
+initialize:
+  plugins:
+    operational-carbon:
+      path: builtin
+      method: Multiply
+      config:
+        input-parameters:
+        - energy
+        - grid/carbon-intensity
+        output-parameter: carbon-operational
+    embodied-carbon:
+      path: builtin
+      method: SciEmbodied
+      config:
+        baseline-emissions: 90000
+        lifespan: 126230400
+    total-carbon:
+      path: builtin
+      method: Sum
+      config:
+        input-parameters:
+        - carbon-operational
+        - embodied-carbon
+        output-parameter: carbon
+    sci:
+      path: builtin
+      method: Sci
+      config:
+        functional-unit: runs
+execution:
+  environment:
+    if-version: 1.1.1
+    os: macOS
+    os-version: '27.3'
+    node-version: 26.14.0
+    date-time: 2026-12-07T14:22:11.898Z (UTC)
+    dependencies: []
+  status: success
+tree:
+  children:
+    Poland:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 624.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 631.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 612.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 598.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 594.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 567.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 550.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 506.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 455.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 415.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 373.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 369.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 357.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 333.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 329
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 349.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 385
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 458.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 524
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 561.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 578.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 561.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 532.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 511.3
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 624.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0038204738508539823
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004731204618756959
+        sci: 0.004731204618756959
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 631.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0038620539119708316
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004772784679873808
+        sci: 0.004772784679873808
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 612.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.003744039914977422
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004654770682880399
+        sci: 0.004654770682880399
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 598.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0036572109638216502
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004567941731724627
+        sci: 0.004567941731724627
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 594.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.003632752104341151
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004543482872244127
+        sci: 0.004543482872244127
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 567.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.003469489217308818
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004380219985211794
+        sci: 0.004380219985211794
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 550.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.003366150536003709
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004276881303906685
+        sci: 0.004276881303906685
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 506.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0030989374961792548
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004009668264082231
+        sci: 0.004009668264082231
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 455.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.002787698509289902
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0036984292771928785
+        sci: 0.0036984292771928785
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 415.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0025394410855628345
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.003450171853465811
+        sci: 0.003450171853465811
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 373.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0022862918899396673
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.003197022657842644
+        sci: 0.003197022657842644
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 369.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0022618330304591677
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0031725637983621444
+        sci: 0.0031725637983621444
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 357.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0021835646801215704
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0030942954480245467
+        sci: 0.0030942954480245467
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 333.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0020380344662126
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0029487652341155766
+        sci: 0.0029487652341155766
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 329
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0020117411922710633
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0029224719601740395
+        sci: 0.0029224719601740395
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 349.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.002134646961160572
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0030453777290635484
+        sci: 0.0030453777290635484
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 385
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.002354165224998053
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.003264895992901029
+        sci: 0.003264895992901029
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 458.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0028029852964652135
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.00371371606436819
+        sci: 0.00371371606436819
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 524
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0032041105919454016
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004114841359848378
+        sci: 0.004114841359848378
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 561.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0034346353425491073
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004345366110452084
+        sci: 0.004345366110452084
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 578.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0035367510808801913
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0044474818487831675
+        sci: 0.0044474818487831675
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 561.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0034358582855231316
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004346589053426108
+        sci: 0.004346589053426108
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 532.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.003254251253880425
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004164982021783402
+        sci: 0.004164982021783402
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 511.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0031264537130948167
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.004037184480997793
+        sci: 0.004037184480997793
+    Germany:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 301.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 307.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 328.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 329.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 326.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 327.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 304.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 280.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 240.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 169.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 142.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 138.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 136.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 135.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 133.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 132.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 147.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 202.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 273.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 309.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 326.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 339.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 347.2
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 301.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.001841140647394581
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0027518714152975575
+        sci: 0.0027518714152975575
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 307.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0018784404081023422
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002789171176005319
+        sci: 0.002789171176005319
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 328.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0020068494203749634
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0029175801882779396
+        sci: 0.0029175801882779396
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 329.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.002013575606732101
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002924306374635077
+        sci: 0.002924306374635077
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 326.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0019970658765827635
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0029077966444857398
+        sci: 0.0029077966444857398
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 327.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0020050150059139258
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002915745773816902
+        sci: 0.002915745773816902
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 304.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0018637650924140429
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002774495860317019
+        sci: 0.002774495860317019
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 280.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.001714566049582997
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0026252968174859735
+        sci: 0.0026252968174859735
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 240.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0014712003977520296
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002381931165655006
+        sci: 0.002381931165655006
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 169.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0010382785849471932
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0019490093528501697
+        sci: 0.0019490093528501697
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 142.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008719583404797982
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017826891083827746
+        sci: 0.0017826891083827746
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 138.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000846276538025274
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017570073059282505
+        sci: 0.0017570073059282505
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 136.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000833435636798012
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017441664047009886
+        sci: 0.0017441664047009886
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 135.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008260979789538621
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017368287468568387
+        sci: 0.0017368287468568387
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 133.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008138685492136124
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001724599317116589
+        sci: 0.001724599317116589
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 132.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008120341347525751
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017227649026555515
+        sci: 0.0017227649026555515
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008377159372070992
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017484467051100757
+        sci: 0.0017484467051100757
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 147.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008994745573953598
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0018102053252983363
+        sci: 0.0018102053252983363
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 202.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0012363953467392369
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0021471261146422133
+        sci: 0.0021471261146422133
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 273.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0016729859884661487
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002583716756369125
+        sci: 0.002583716756369125
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 309.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0018937271952776543
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0028044579631806305
+        sci: 0.0028044579631806305
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 326.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.001997677348069776
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0029084081159727526
+        sci: 0.0029084081159727526
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 339.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0020765571698943865
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.002987287937797363
+        sci: 0.002987287937797363
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 347.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0021230290029073348
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.003033759770810311
+        sci: 0.003033759770810311
+    Belgium:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 121.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 125.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 131.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 134.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 133.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 139.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 130
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 120.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 110.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 95.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 88.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 86.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 88.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 85.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 94.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 103.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 131.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 127.6
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 121.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007423263852331522
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016530571531361287
+        sci: 0.0016530571531361287
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 125.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007680081876876763
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016787389555906528
+        sci: 0.0016787389555906528
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 131.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008022505909603753
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017129813588633517
+        sci: 0.0017129813588633517
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 134.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008218176785447748
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017325484464477512
+        sci: 0.0017325484464477512
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 133.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008163144351616624
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017270452030646389
+        sci: 0.0017270452030646389
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008383274086941117
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001749058176597088
+        sci: 0.001749058176597088
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 139.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008530027243824113
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017637334922853878
+        sci: 0.0017637334922853878
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 137
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008377159372070992
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017484467051100757
+        sci: 0.0017484467051100757
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007894096897331132
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017001404576360898
+        sci: 0.0017001404576360898
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 130
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007949129331162256
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001705643701019202
+        sci: 0.001705643701019202
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 120.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007392690277980898
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016499997957010663
+        sci: 0.0016499997957010663
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 110.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0006762874646358041
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015870182325387807
+        sci: 0.0015870182325387807
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 95.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005851782130709446
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001495908980973921
+        sci: 0.001495908980973921
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 88.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005417637374930583
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014524945053960348
+        sci: 0.0014524945053960348
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 86.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005295343077528087
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001440265075655785
+        sci: 0.001440265075655785
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 88.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005411522660060459
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014518830339090225
+        sci: 0.0014518830339090225
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 85.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005240310643696964
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014347618322726728
+        sci: 0.0014347618322726728
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 94.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005753946692787447
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014861254371817212
+        sci: 0.0014861254371817212
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 103.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000634095932031943
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015448266999349195
+        sci: 0.0015448266999349195
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007490525715902895
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001659783339493266
+        sci: 0.001659783339493266
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007936899901422006
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001704420758045177
+        sci: 0.001704420758045177
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 131.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008053079483954377
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017160387162984143
+        sci: 0.0017160387162984143
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 129.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0007912441041941507
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017019748720971271
+        sci: 0.0017019748720971271
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 127.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000780237617427926
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016909683853309023
+        sci: 0.0016909683853309023
+    United Kingdom:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 63
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 65
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 60
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 62
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 77
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 96
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 110
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 111
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 105
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 98
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 86
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 83
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 98
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 146
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 156.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 161
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 156.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 142
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 114
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 63
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00038522703681786313
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0012959578047208396
+        sci: 0.0012959578047208396
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 65
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0003974564665581128
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0013081872344610892
+        sci: 0.0013081872344610892
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 60
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00036688289220748873
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0012776136601104651
+        sci: 0.0012776136601104651
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 62
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00037911232194773835
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0012898430898507147
+        sci: 0.0012898430898507147
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 77
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0004708330449996105
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001381563812902587
+        sci: 0.001381563812902587
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 96
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005870126275319819
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014977433954349584
+        sci: 0.0014977433954349584
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 110
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0006726186357137293
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015833494036167058
+        sci: 0.0015833494036167058
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 111
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0006787333505838541
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015894641184868307
+        sci: 0.0015894641184868307
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 105
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0006420450613631053
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015527758292660817
+        sci: 0.0015527758292660817
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 98
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005992420572722316
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015099728251752082
+        sci: 0.0015099728251752082
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 86
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005258654788307339
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014365962467337103
+        sci: 0.0014365962467337103
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0004983492619151722
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014090800298181487
+        sci: 0.0014090800298181487
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0004983492619151722
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014090800298181487
+        sci: 0.0014090800298181487
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 81.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0004983492619151722
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014090800298181487
+        sci: 0.0014090800298181487
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 83
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005075213342203594
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0014182521021233359
+        sci: 0.0014182521021233359
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 98
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0005992420572722316
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0015099728251752082
+        sci: 0.0015099728251752082
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000745995214155227
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016567259820582034
+        sci: 0.0016567259820582034
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 146
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008927483710382226
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001803479138941199
+        sci: 0.001803479138941199
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 156.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000956952877174533
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0018676836450775094
+        sci: 0.0018676836450775094
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 161
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0009844690940900948
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0018951998619930713
+        sci: 0.0018951998619930713
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 156.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000956952877174533
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0018676836450775094
+        sci: 0.0018676836450775094
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 142
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0008682895115577233
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0017790202794606999
+        sci: 0.0017790202794606999
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 122
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.000745995214155227
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016567259820582034
+        sci: 0.0016567259820582034
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 114
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0006970774951942286
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0016078082630972051
+        sci: 0.0016078082630972051
+    Sweden:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 28.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 32.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 33.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 33.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 32.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 28.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001522564002661078
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010629871681690842
+        sci: 0.0010629871681690842
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001528678717531203
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010635986396560968
+        sci: 0.0010635986396560968
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00015164492877909534
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010623756966820718
+        sci: 0.0010623756966820718
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001498105143180579
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010605412822210344
+        sci: 0.0010605412822210344
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001491990428310454
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010599298107340218
+        sci: 0.0010599298107340218
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001498105143180579
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010605412822210344
+        sci: 0.0010605412822210344
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00015409081472714527
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010648215826301217
+        sci: 0.0010648215826301217
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016081700108428257
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001071547768987259
+        sci: 0.001071547768987259
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001663202444673949
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010770510123703713
+        sci: 0.0010770510123703713
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 28.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00017365790231154465
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010843886702145212
+        sci: 0.0010843886702145212
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00018344144610374437
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010941722140067208
+        sci: 0.0010941722140067208
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00018894468948685669
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001099675457389833
+        sci: 0.001099675457389833
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 32.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001987282332790564
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001109459001182033
+        sci: 0.001109459001182033
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 33.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0002054544196361937
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0011161851875391702
+        sci: 0.0011161851875391702
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 33.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0002048429481491812
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0011155737160521576
+        sci: 0.0011155737160521576
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 32.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00019811676179204391
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0011088475296950203
+        sci: 0.0011088475296950203
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 30.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00018649880353880676
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010972295714417831
+        sci: 0.0010972295714417831
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 28.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00017182348785050724
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010825542557534836
+        sci: 0.0010825542557534836
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016937760190245728
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010801083698054337
+        sci: 0.0010801083698054337
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 27.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016570877298038243
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001076439540883359
+        sci: 0.001076439540883359
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016203994405830752
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001072770711961284
+        sci: 0.001072770711961284
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001583711151362326
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001069101883039209
+        sci: 0.001069101883039209
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001522564002661078
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010629871681690842
+        sci: 0.0010629871681690842
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001528678717531203
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010635986396560968
+        sci: 0.0010635986396560968
+    France:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 19.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.4
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 22
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 23.8
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.2
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 22.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 21.1
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.7
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.6
+        time: 1.2773545458299986
+        runs: 1
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-05-15T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 19.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012045988294145879
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010311906508444352
+        sci: 0.0010311906508444352
+      - timestamp: '2025-05-15T01:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012229429740249624
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010330250653054728
+        sci: 0.0010330250653054728
+      - timestamp: '2025-05-15T02:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012412871186353368
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010348594797665101
+        sci: 0.0010348594797665101
+      - timestamp: '2025-05-15T03:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012474018335054615
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010354709512535227
+        sci: 0.0010354709512535227
+      - timestamp: '2025-05-15T04:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012412871186353368
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010348594797665101
+        sci: 0.0010348594797665101
+      - timestamp: '2025-05-15T05:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.4
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012474018335054615
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010354709512535227
+        sci: 0.0010354709512535227
+      - timestamp: '2025-05-15T06:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012535165483755864
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001036082422740535
+        sci: 0.001036082422740535
+      - timestamp: '2025-05-15T07:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001271860692985961
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010379168372015727
+        sci: 0.0010379168372015727
+      - timestamp: '2025-05-15T08:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 22
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00013452372714274586
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010452544950457223
+        sci: 0.0010452544950457223
+      - timestamp: '2025-05-15T09:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 23.8
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00014553021390897053
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001056260981811947
+        sci: 0.001056260981811947
+      - timestamp: '2025-05-15T10:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001559252291881827
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001066655997091159
+        sci: 0.001066655997091159
+      - timestamp: '2025-05-15T11:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016203994405830752
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001072770711961284
+        sci: 0.001072770711961284
+      - timestamp: '2025-05-15T12:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001595940581102576
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001070324826013234
+        sci: 0.001070324826013234
+      - timestamp: '2025-05-15T13:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016203994405830752
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001072770711961284
+        sci: 0.001072770711961284
+      - timestamp: '2025-05-15T14:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016326288703233247
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001073993654935309
+        sci: 0.001073993654935309
+      - timestamp: '2025-05-15T15:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.5
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016203994405830752
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.001072770711961284
+        sci: 0.001072770711961284
+      - timestamp: '2025-05-15T16:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 26.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00016020552959727008
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010709362975002464
+        sci: 0.0010709362975002464
+      - timestamp: '2025-05-15T17:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 25.2
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00015409081472714527
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010648215826301217
+        sci: 0.0010648215826301217
+      - timestamp: '2025-05-15T18:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 24.9
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001522564002661078
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010629871681690842
+        sci: 0.0010629871681690842
+      - timestamp: '2025-05-15T19:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 22.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00013819255606482077
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010489233239677972
+        sci: 0.0010489233239677972
+      - timestamp: '2025-05-15T20:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 21.1
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012902048375963354
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.00103975125166261
+        sci: 0.00103975125166261
+      - timestamp: '2025-05-15T21:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.7
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0001265745978115836
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.00103730536571456
+        sci: 0.00103730536571456
+      - timestamp: '2025-05-15T22:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.6
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012596312632457112
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010366938942275475
+        sci: 0.0010366938942275475
+      - timestamp: '2025-05-15T23:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 20.3
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.00012412871186353368
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0010348594797665101
+        sci: 0.0010348594797665101
+    Belgium yearly average:
+      pipeline:
+        compute:
+        - operational-carbon
+        - embodied-carbon
+        - total-carbon
+        - sci
+      inputs:
+      - timestamp: '2025-01-01T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 149.82000000000002
+        time: 1.2773545458299986
+        runs: 1
+      outputs:
+      - timestamp: '2025-01-01T00:00:00Z'
+        duration: 3600
+        energy: 6.114714870124812e-06
+        grid/carbon-intensity: 149.82000000000002
+        time: 1.2773545458299986
+        runs: 1
+        carbon-operational: 0.0009161065818420994
+        vCPUs: 1
+        memory: 16
+        ssd: 0
+        hdd: 0
+        gpu: 0
+        usage-ratio: 1
+        embodied-carbon: 0.0009107307679029765
+        carbon: 0.0018268373497450758
+        sci: 0.0018268373497450758
