@@ -8,6 +8,3 @@ venv/
 .env
 emissions*.csv
 *.log
-
-# LaTeX report build output
-report/*.pdf

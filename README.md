@@ -53,7 +53,7 @@ One notebook per section in `notebooks/`, named after the section (`3_fairness.i
 
 ## Report
 
-The LaTeX report is in `report/`, with one file per section in `report/content/chapters/`. Put figures in `report/figures/`. To build the PDF, run `latexmk` inside `report/` (needs a TeX distribution with biber).
+The LaTeX report is in `report/`, with one file per section in `report/content/chapters/`. Put figures in `report/figures/`. To build the PDF, run `latexmk` inside `report/` (needs a TeX distribution with biber). It writes `INFOH420_Group-P13_Project-report.pdf`.
 
 ## Data
 
