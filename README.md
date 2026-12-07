@@ -42,10 +42,14 @@ One notebook per section in `notebooks/`, named after the section (`3_fairness.i
 
 | Part | Sections |
 |---|---|
-| A | 1 Classification, 2 Sustainability |
-| B | 3 Fairness, 5 Privacy and fairness |
-| C | 4 Privacy, 8 Free exploration |
-| D | 6 Explainability, 7 Explainability and LLMs |
+| 1 | Classification |
+| 2 | Sustainability |
+| 3 | Fairness |
+| 4 | Privacy |
+| 5 | Privacy and fairness |
+| 6 | Explainability |
+| 7 | Explainability and LLMs |
+| 8 | Free exploration |
 
 ## Data
 
