@@ -60,7 +60,7 @@ Une variante plus stricte, **equalized odds**, exige aussi le même **false posi
 
 ### Le résultat d'impossibilité (« you cannot have it all »)
 
-Quand les taux de base diffèrent entre les groupes, ces notions ne peuvent pas toutes être satisfaites en même temps (sauf pour un classifieur trivial ou parfait). Par exemple, la parité statistique et l'equalized odds sont incompatibles. C'est exactement ce qui s'est passé avec COMPAS. **Il faut donc choisir une notion et justifier ce choix.**
+Quand les taux de base diffèrent entre les groupes, ces notions ne peuvent pas toutes être satisfaites en même temps. Par exemple, la parité statistique et l'equalized odds sont incompatibles pour tout classifieur dont les prédictions dépendent de la vraie étiquette (seul un classifieur trivial, qui ignore l'étiquette, peut satisfaire les deux). Un classifieur parfait ne satisfait pas non plus la parité : son taux de positifs est égal au taux de base de chaque groupe. COMPAS est un autre cas du même phénomène : ProPublica regardait les taux d'erreur, l'entreprise regardait une autre notion (la calibration des scores), et les deux ne peuvent pas être égales entre groupes en même temps. **Il faut donc choisir une notion et justifier ce choix.**
 
 ## 4. Notre métrique : statistical parity difference
 
@@ -193,7 +193,7 @@ Le reweighing rend l'**étiquette** indépendante du groupe dans les données po
 | Younger Female | 0,080 | 0,042 | 0,092 |
 | Younger Male | 0,138 | 0,103 | 0,143 |
 
-**Lecture importante** : les trois groupes non privilégiés montent un peu (près de leur taux de base), mais les hommes âgés **descendent fortement** (0,40 → 0,26, bien sous leur taux de base de 0,45). L'essentiel du gain de parité vient donc d'une **baisse pour le groupe privilégié** (**levelling down**), pas d'une hausse pour les autres.
+**Lecture importante** : les trois autres groupes montent un peu (près de leur taux de base), mais les hommes âgés **descendent fortement** (0,40 → 0,26, bien sous leur taux de base de 0,45). L'essentiel du gain de parité vient donc d'une **baisse pour le groupe privilégié** (**levelling down**), pas d'une hausse pour les autres.
 
 ### Compromis équité–précision (fairness–accuracy trade-off)
 
@@ -226,11 +226,11 @@ Après correction, le signe s'inverse : parmi les vrais `>50K`, les jeunes et le
 La section 5 doit utiliser **la même métrique et la même méthode**. Elles sont dans `notebooks/fairness.py` :
 
 ```python
-from common import FEATURES, load_data, privatize, split
+from common import DEFAULT_EPSILON, FEATURES, load_data, privatize, split
 from fairness import fit_fair_classifier, statistical_parity
 
 data = load_data()
-p_train, p_val, p_test = split(privatize(data, epsilon))
+p_train, p_val, p_test = split(privatize(data, DEFAULT_EPSILON))
 model = fit_fair_classifier(p_train)                  # poids calculés sur les Age/Sex bruités
 p_pred = model.predict(p_test[FEATURES])
 statistical_parity(data.loc[p_test.index], p_pred)    # auditeur : vrais Age/Sex
@@ -255,7 +255,7 @@ Chaque fonction lit Age et Sex dans le tableau qu'on lui passe : on peut donc en
 13. **Combien coûte l'équité ?** −1,6 point d'accuracy, −5,3 points de F1 ; le recall baisse de 0,66 à 0,58.
 14. **D'où vient le gain de parité ?** Surtout de la baisse du taux de positifs des hommes âgés (0,40 → 0,26), les autres groupes montent un peu. C'est du « levelling down » : on peut en discuter l'opportunité.
 15. **Pourquoi l'equal opportunity difference change-t-elle de signe ?** Pour égaliser les taux de positifs alors que les taux de base diffèrent, le modèle doit détecter proportionnellement plus de vrais `>50K` dans les groupes non privilégiés. Les notions sont incompatibles quand les taux de base diffèrent (résultat d'impossibilité).
-16. **Comment atteindre une parité exacte ?** En post-processing : un seuil de décision différent par groupe. Mais cela coûte plus en précision et traite explicitement les groupes différemment (disparate treatment), ce qui peut être illégal.
+16. **Comment atteindre une parité exacte ?** En post-processing : un seuil de décision différent par groupe. Mais cela coûte plus en précision et traite explicitement les groupes différemment (disparate treatment), ce qui peut être illégal. Objection possible : nos deux classifieurs reçoivent déjà Age et Sex en entrée ; la différence est qu'un seuil par groupe impose la décision par une règle explicite selon le groupe.
 17. **Quelle bibliothèque avez-vous utilisée ?** AI Fairness 360 (aif360), celle de la séance pratique : `Reweighing` et les métriques de `aif360.sklearn`.
 18. **Quel est le lien avec la vie privée (section 5) ?** Le reweighing et l'audit ont besoin de Age et Sex. En section 5, les poids sont calculés sur des valeurs bruitées (randomized response) et l'auditeur mesure la SPD avec les vraies valeurs, avec les mêmes fonctions.
 19. **Les résultats sont-ils robustes ?** Un seul découpage, pas d'intervalle de confiance. Mais les effets (10 à 20 points) sont bien plus grands que la variation d'échantillonnage attendue sur 4 500 lignes, et le validation set donne les mêmes tendances.
