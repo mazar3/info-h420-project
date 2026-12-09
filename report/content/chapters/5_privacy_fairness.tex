@@ -1,1 +1,54 @@
 \chapter{Privacy and Fairness}
+
+We combine the mitigation of Chapter~3 with the randomized response of Chapter~4. The experiment is in \texttt{notebooks/5\_privacy\_fairness.ipynb}.
+
+\section{Method}
+
+We use the same metric (SPD) and the same mitigation (reweighing on the four Age $\times$ Sex groups)~\cite{kamiran2012_reweighing} as in Chapter~3, but the weights are computed from the randomized Age and Sex ($\varepsilon=1$ per attribute). The resulting model, the \emph{private+fair classifier}, makes predictions on the randomized test data, just as it would in practice. An auditor who knows the real values then measures the SPD on the same 4,525 individuals. We compare this model to the fair classifier (Chapter~3) and to the private classifier without correction (Chapter~4).
+
+\section{Results}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Group fairness and performance on the 4,525 test rows. \enquote{Real} groups people by their real Age and Sex (the auditor), \enquote{reported} by their randomized answers.}
+	\label{tab:5_privacy_fairness}
+	\begin{tabular}{lrrrr}
+		\toprule
+		& & & \multicolumn{2}{c}{Private+fair, groups} \\
+		\cmidrule(lr){4-5}
+		Measure & Fair & Private & Real & Reported \\
+		\midrule
+		SPD, Younger $-$ Older & $-0.103$ & $-0.177$ & $-0.160$ & $-0.049$ \\
+		SPD, Female $-$ Male & $-0.082$ & $-0.192$ & $-0.182$ & $-0.054$ \\
+		SPD, Younger F.\ $-$ Older M. & $-0.167$ & $-0.317$ & $-0.297$ & $-0.105$ \\
+		\midrule
+		Accuracy & 0.8579 & 0.8672 & 0.8643 & -- \\
+		F1 & 0.6694 & 0.7078 & 0.7019 & -- \\
+		Positive prediction rate & 18.1\% & 20.6\% & 20.6\% & -- \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+As measured by the auditor, the private+fair classifier remains nearly as unfair as the private classifier: the Female $-$ Male gap only shrinks from $-0.192$ to $-0.182$, compared to $-0.082$ for the fair classifier (Table~\ref{tab:5_privacy_fairness}). Its accuracy drops only slightly (0.29 points), and it predicts \enquote{>50K} just as often as the private classifier: its decisions have changed very little.
+
+\section{Why the correction fails}
+
+The randomization mixes up the groups. In the training set, 14.9\% of the people who report being young women earn more than 50K, compared to 6.1\% of actual young women. Among older men, the figure is 33.7\% for reported older men versus 43.3\% for actual older men. The differences between groups therefore appear smaller, and the weights move towards 1, which means no mitigation: a young woman earning more than 50K receives a weight of 1.67 instead of 4.08.
+
+The same mixing also distorts the measurement. Computed with the reported groups, the Female $-$ Male SPD of the private+fair classifier is $-0.054$: the model would look fairer than the fair classifier. Without access to the real values, one would mistakenly conclude that the gap has been corrected.
+
+\section{Effect of the privacy budget \texorpdfstring{$\varepsilon$}{epsilon}}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.87\textwidth]{figures/5_privacy_fairness.pdf}
+	\caption{SPD of the private+fair classifier measured with the real Age and Sex, for several privacy budgets $\varepsilon$ per attribute (solid lines), compared with the fair classifier (dashed lines). One draw per budget.}
+	\label{fig:5_privacy_fairness}
+\end{figure}
+
+As $\varepsilon$ increases, fewer answers are flipped, and the private+fair classifier approaches the fair classifier (Figure~\ref{fig:5_privacy_fairness}): at $\varepsilon=5$, the Female $-$ Male SPD is $-0.097$. At $\varepsilon=0.5$, the correction has almost no effect. More privacy leaves less room to correct the gaps.
+
+\section{Conclusion}
+
+Local differential privacy makes discrimination both harder to correct and harder to detect, since both the mitigation and the audit need the attributes that randomization protects. Two directions are possible: choose a larger $\varepsilon$, at the cost of weaker protection, or account for the known flip probability when computing the weights, as for the count estimates in Chapter~4. These results rely on a single split and a single draw per value of $\varepsilon$.
