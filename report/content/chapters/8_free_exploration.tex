@@ -4,7 +4,7 @@ Chapters~3 to~5 protect Age and Sex by correcting the model or by randomizing th
 
 \section{Who is in the data}
 
-The Adult extraction keeps only people who worked during the year and reported an income~\cite{becker1996_adult}. Many married women had no paid work in 1994, so 90\% of the 13,869 \texttt{Married} rows are men. Cleaning then drops 2,399 incomplete rows (7.4\%), and these rows are not random: 77\% of them lack \texttt{Workclass} and \texttt{Occupation}, and they cover 27.0\% of people aged 65 or more and 12.6\% of those aged 17 to 24, against 5.2\% of those aged 25 to 64. The share is also higher for women (9.2\% against 6.5\% for men) and for some minorities (up to 14.8\%, against 6.8\% for White people). Only 13.9\% of the dropped rows earn more than 50K, against 24.9\% of the kept rows. The models are thus trained and evaluated with fewer older, younger and lower-income people.
+The Adult extraction keeps only people who worked during the year and reported an income~\cite{becker1996_adult}. In the data we use, 90\% of the 13,869 \texttt{Married} rows are men, so merging \texttt{Husband} and \texttt{Wife} in Chapter~1 still leaves a strong proxy for Sex. Cleaning drops 2,399 incomplete rows (7.4\%), and these rows are not random: 77\% of them lack \texttt{Workclass} and \texttt{Occupation}, and they cover 27.0\% of people aged 65 or more and 12.6\% of those aged 17 to 24, against 5.2\% of those aged 25 to 64. The share is also higher for women (9.2\% against 6.5\% for men) and for some minorities (up to 14.8\%, against 6.8\% for White people). Only 13.9\% of the dropped rows earn more than 50K, against 24.9\% of the kept rows. The models are thus trained and evaluated with fewer people under 25, people aged 65 or more and people with lower incomes.
 
 \section{Hiding Age and Sex is not enough}
 
@@ -23,7 +23,7 @@ The same proxies limit \emph{fairness through unawareness}. Without Age and Sex,
 
 \section{Groups that nobody monitors}
 
-The task protects Age and Sex only. The classifier predicts \texttt{>50K} for 7.8\% of Black people in the test set against 22.3\% of White people, and it recognizes 52.7\% of the Black high earners against 66.5\% of the White ones. The fair classifier narrows this true positive rate gap to 54.5\% against 57.3\%, mostly by lowering the rate of White people, who include more Older men (41\% against 27\%). This untargeted side effect rests on only 55 Black high earners (a margin of about $\pm 13$ points), and the Other and Amer-Indian-Eskimo groups have 2 and 5 high earners in the test set, too few to audit at all.
+The task protects Age and Sex only. The classifier predicts \texttt{>50K} for 7.8\% of Black people in the test set against 22.3\% of White people, and it recognizes 52.7\% of the Black high earners against 66.5\% of the White ones. The fair classifier narrows this true positive rate gap to 54.5\% against 57.3\%, mostly by lowering the rate of White people, whose high earners include more Older men (68\% against 56\%). For Black people, the change is one more person recognized. This untargeted side effect rests on only 55 Black high earners (a margin of about $\pm 13$ points), and the Other and Amer-Indian-Eskimo groups have 2 and 5 high earners in the test set, too few to audit at all.
 
 \section{Conclusions}
 

@@ -5,7 +5,7 @@ We predict whether a person earns more than \$50,000 per year (positive class \t
 
 \section{Data and preprocessing}
 
-Removing 2,399 rows with missing values leaves 30,162 of the original 32,561 rows. We keep this simple choice, but Chapter~8 shows that it removes proportionally more older, younger and lower-income people. We drop the survey weight \texttt{fnlwgt}, the redundant \texttt{Education-Num} and the overlapping \texttt{Marital Status}. We group weekly hours into five bins and merge \texttt{Husband} and \texttt{Wife} into \texttt{Married} to remove this direct indicator of Sex.
+Removing 2,399 rows with missing values leaves 30,162 of the original 32,561 rows. We keep this simple choice, but Chapter~8 shows that it removes proportionally more people under 25, people aged 65 or more and people with lower incomes. We drop the survey weight \texttt{fnlwgt}, the redundant \texttt{Education-Num} and the overlapping \texttt{Marital Status}. We group weekly hours into five bins and merge \texttt{Husband} and \texttt{Wife} into \texttt{Married} to remove this direct indicator of Sex.
 
 We binarize Age as \texttt{Younger} ($\leq 35$) or \texttt{Older} ($>35$). We use the explainability lab cutoff of 35. It is close to the median (37), gives two large groups and supports binary randomized response in Chapter~4. Nine categorical features are one-hot encoded. Capital Gain and Capital Loss remain numerical.
 

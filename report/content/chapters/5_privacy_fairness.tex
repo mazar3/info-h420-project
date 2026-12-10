@@ -30,7 +30,7 @@ We use the same metric (SPD) and the same mitigation (reweighing on the four Age
 	\end{tabular}
 \end{table}
 
-As measured by the auditor, the private+fair classifier remains nearly as unfair as the private classifier: the Female $-$ Male SPD only shrinks from $-0.195$ to $-0.178$, against $-0.082$ for the fair classifier (Table~\ref{tab:5_privacy_fairness}). This difference is about 20 times the standard deviation across draws. The private+fair classifier also keeps the accuracy and positive rate of the private classifier: its decisions barely change.
+As measured by the auditor, the private+fair classifier remains nearly as unfair as the private classifier: the Female $-$ Male SPD only shrinks from $-0.195$ to $-0.178$, against $-0.082$ for the fair classifier (Table~\ref{tab:5_privacy_fairness}). The remaining distance to the fair classifier (0.096) is about 20 times the standard deviation across draws. The private+fair classifier also keeps the accuracy and positive rate of the private classifier: its decisions barely change.
 
 \section{Why the correction fails}
 
@@ -51,4 +51,4 @@ As $\varepsilon$ increases, fewer answers are flipped and the private+fair class
 
 \section{Conclusion}
 
-Local differential privacy makes discrimination both harder to correct and harder to detect, since both the mitigation and the audit need the attributes that randomization protects. Two directions are possible: choose a larger $\varepsilon$, at the cost of weaker protection, or account for the known flip probability when computing the weights, as for the count estimates in Chapter~4. These results rely on a single train/test split.
+When the randomized answers are used as they are, local differential privacy makes discrimination both harder to correct and harder to detect, since both the mitigation and the audit need the attributes that randomization protects. Two directions are possible: choose a larger $\varepsilon$, at the cost of weaker protection, or account for the known flip probability when computing the weights, as for the count estimates in Chapter~4. These results rely on a single train/test split.

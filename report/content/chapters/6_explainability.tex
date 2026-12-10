@@ -18,15 +18,15 @@ The model outputs a probability $p$ of earning more than 50K, and its confidence
 		Confident predictions & 3,114 & 2,617 & 2,149 \\
 		Confident errors & 126 & 55 & 30 \\
 		\quad of which false negatives & 111 & 53 & 29 \\
-		\quad of which Age or Sex was randomized & 64 & 26 & 13 \\
+		\quad of which Age or Sex was flipped & 64 & 26 & 13 \\
 		\midrule
-		Errors corrected with the real Age and Sex & 0 & 0 & 0 \\
+		Errors that become correct with the real Age and Sex & 0 & 0 & 0 \\
 		Mean change in confidence & $-0.011$ & $-0.007$ & $-0.002$ \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-Almost all are false negatives, mostly younger, unmarried people with no capital gain, often still living with their parents (\texttt{Own-child}).
+Almost all are false negatives. Of the 53 at the 0.9 threshold, 48 are not \texttt{Married} and 50 have no capital gain. Their reported Age is misleading: 31 report being Younger, but 18 of them are really Older.
 
 \section{Explaining the errors with SHAP}
 
@@ -34,8 +34,8 @@ SHAP~\cite{lundberg2017_shap} splits the gap between the prediction for a person
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=\textwidth]{figures/6_shap_examples.pdf}
-	\caption{SHAP values of the two most confident errors. Red pushes towards >50K, blue towards $\le$50K. Age and Sex are in bold.}
+	\includegraphics[width=0.92\textwidth,trim=0 0 0 35bp,clip]{figures/6_shap_examples.pdf}
+	\caption{SHAP values of the two most confident errors. Left: false negative ($p=0.010$). Right: false positive ($p=0.982$). Red pushes towards >50K, blue towards $\le$50K. Age and Sex are in bold.}
 	\label{fig:6_shap_examples}
 \end{figure}
 
@@ -43,8 +43,8 @@ Figure~\ref{fig:6_shap_examples} shows the two most confident errors. In each ca
 
 \section{Is the randomization responsible?}
 
-Using the real Age and Sex, we run two checks. First, 47.3\% of the confident errors have at least one randomized answer, against 47.6\% over the whole test set: the noise is not more frequent among them. Second, the same model receives the real values: no confident error is corrected, at any threshold, and the confidence drops by less than one percentage point (Table~\ref{tab:6_confident_errors}).
+Using the real Age and Sex, we run two checks. First, 47.3\% of the confident errors have at least one flipped answer, against 47.6\% over the whole test set. However, Age is flipped more often (38.2\% against 27.9\%) and Sex less often (18.2\% against 27.1\%); 55 cases are too few to conclude. Second, the same model receives the real values: no confident error becomes correct, and the mean confidence drops by 0.2 to 1.1 percentage points depending on the threshold (Table~\ref{tab:6_confident_errors}). We did not count errors that stay wrong but fall below the threshold, and the model itself is still trained on noisy data.
 
 \section{Conclusions}
 
-The noise on Age and Sex does not explain the confident errors: they come from atypical people for whom one very informative feature points to the wrong class. The model relies little on Age and Sex, which also explains the small accuracy loss in Chapter~4. SHAP describes the model, not real-world causes, and these results rest on one split, one draw and 55 cases.
+The flipped answers slightly raise the confidence of some errors, but restoring the real Age and Sex at prediction time corrects none of them. In the two cases explained above, one very informative feature points to the wrong class. The private model relies little on Age and Sex, possibly because it was trained on noisy values. SHAP describes the model, not real-world causes, and these results rest on one split, one draw and 55 cases.

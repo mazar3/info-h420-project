@@ -4,7 +4,7 @@ We build a natural language interface on top of the SHAP explanations of Chapter
 
 \section{Interface}
 
-The function \texttt{explain\_in\_words(person)} turns the SHAP values of a person into a short fact sheet (the prediction and its probability, the probability for the average person, and the five features with the largest SHAP values and their direction), then sends it to a local LLM with a system prompt that sets the rules. Giving the LLM only these facts limits what it can invent. The prompt also defines ambiguous values, such as \texttt{Own-child} (the person lives in their parents' household).
+The function \texttt{explain\_in\_words(person)} turns the SHAP values of a person into a short fact sheet (the prediction and its probability, the SHAP baseline presented as the probability of the average person, and the five features with the largest SHAP values and their direction), then sends it to a local LLM with a system prompt that sets the rules. Giving the LLM only these facts limits what it can invent. The prompt also defines ambiguous values, such as \texttt{Own-child} (the person lives in their parents' household).
 
 We use Llama~3.1 with 8 billion parameters~\cite{llama3_2024}, run with Ollama~\cite{ollama}. Like LM Studio~\cite{lmstudio}, Ollama runs the model on the laptop, which keeps the personal data on the machine, and exposes an OpenAI-compatible API, so the code works with both. A temperature of 0 makes the model pick the most likely word, for reproducible answers with less invention.
 
@@ -15,6 +15,8 @@ The first prompt (v1) asks for 3 to 4 sentences using only the facts, with the s
 \begin{quote}\small
 The model predicts that you will earn 50K or less, with a 1\% chance of earning more than 50K, which is much lower than the average person's 12\% chance. The strongest reasons pushing towards this prediction are that you live in your parents' household (Own-child) and have no capital gain from investments. However, there are also two reasons pushing against this prediction: you work in a protective service occupation and have a workclass of Local-gov. These are the reasons of the model, not facts about you.
 \end{quote}
+
+The 12\% is misleading: it is the model's average log-odds converted to a probability, whereas 24.9\% of the people in the data earn more than 50K. The LLM repeats the wrong label of our fact sheet.
 
 \section{Evaluation}
 
@@ -29,8 +31,8 @@ We generated explanations with both prompts for three people: the two errors of 
 		\toprule
 		Criterion & Prompt v1 & Prompt v2 \\
 		\midrule
-		Correct prediction & 3/3 & 3/3 \\
-		Probability of the person and of the average person & 0/3 & 3/3 \\
+		Model prediction stated correctly & 3/3 & 3/3 \\
+		Both probabilities of the fact sheet & 0/3 & 3/3 \\
 		Strongest reasons cited & 2/3 & 3/3 \\
 		Strongest opposing reason cited & 2/3 & 3/3 \\
 		Justification not in the facts & 3/3 & 1/3 \\
@@ -40,8 +42,8 @@ We generated explanations with both prompts for three people: the two errors of 
 	\end{tabular}
 \end{table}
 
-With v1, every text adds a plausible justification that SHAP does not give, such as \enquote{you are married, which suggests that you have a stable family situation}, and the false negative omits the second strongest reason, which goes against the prediction. Prompt v2 fixes most problems but not all: one text still explains that being younger \enquote{may indicate you are still in the early stages of your career}, and two give two opposing reasons instead of one. No text contains an invented number.
+With v1, every text adds a plausible justification that SHAP does not give, such as \enquote{you are married, which suggests that you have a stable family situation}, and the false negative omits the second strongest reason, which goes against the prediction. Prompt v2 fixes most problems but not all: one text still explains that being younger \enquote{may indicate you are still in the early stages of your career}, and two give two opposing reasons instead of one. The person called younger is really Older: the fact sheet gives the randomized Age without saying so, and the LLM presents it as true. The automatic check finds no number absent from the fact sheets, but it does not test whether a number is correctly described, as the 12\% shows, nor whether the other statements are true.
 
 \section{Conclusions}
 
-A small local LLM makes SHAP explanations readable without sending personal data outside the machine. But a fluent text is not necessarily faithful: the LLM tends to turn correlations into causal stories and to drop reasons against the prediction. A fact sheet and explicit rules reduce these problems without removing them, so generated explanations should be shown with the underlying facts and checked. This evaluation covers three people, one model and one run per prompt.
+A small local LLM makes SHAP explanations readable without sending personal data outside the machine. But a fluent text is not necessarily faithful: the LLM tends to turn correlations into causal stories and to drop reasons against the prediction. A fact sheet and explicit rules reduce these problems without removing them, so generated explanations should be checked and shown with the underlying facts, including which values are randomized. This evaluation covers three people, one model and one run per prompt.
