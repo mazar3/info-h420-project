@@ -1,3 +1,7 @@
 \setcounter{secnumdepth}{-1}
 
 \chapter{Introduction}
+
+This report studies a machine learning pipeline that predicts whether a person earns more than \$50,000 per year from the 1994 US census data of the Adult dataset~\cite{becker1996_adult}. We train a reference classifier and examine it through several aspects of responsible AI: its carbon footprint (Chapter~2), its fairness with respect to Age and Sex (Chapter~3), local differential privacy on these two attributes (Chapter~4) and its interaction with fairness (Chapter~5), the explanation of its errors (Chapter~6), and a natural language interface to these explanations built on a local LLM (Chapter~7). Chapter~8 reports our own exploration of the data.
+
+All experiments share the code in \texttt{notebooks/common.py}: the same cleaned data, the same 70/15/15 split, the same model settings and a fixed random seed. The models of the different chapters can therefore be compared on the same 4,525 test rows. Each chapter has its own notebook in \texttt{notebooks/}.

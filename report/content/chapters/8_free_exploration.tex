@@ -1,1 +1,30 @@
 \chapter{Free Exploration}
+
+Chapters~3 to~5 protect Age and Sex by correcting the model or by randomizing the answers. We examine three limits of this approach: who is in the data, what the other features reveal about Age and Sex, and which groups are not monitored. The experiments are in \texttt{notebooks/8\_free\_exploration.ipynb}.
+
+\section{Who is in the data}
+
+The Adult extraction keeps only people who worked during the year and reported an income~\cite{becker1996_adult}. Many married women had no paid work in 1994, so 90\% of the 13,869 \texttt{Married} rows are men. Cleaning then drops 2,399 incomplete rows (7.4\%), and these rows are not random: 77\% of them lack \texttt{Workclass} and \texttt{Occupation}, and they cover 27.0\% of people aged 65 or more and 12.6\% of those aged 17 to 24, against 5.2\% of those aged 25 to 64. The share is also higher for women (9.2\% against 6.5\% for men) and for some minorities (up to 14.8\%, against 6.8\% for White people). Only 13.9\% of the dropped rows earn more than 50K, against 24.9\% of the kept rows. The models are thus trained and evaluated with fewer older, younger and lower-income people.
+
+\section{Hiding Age and Sex is not enough}
+
+The other features are correlated with Sex: women make up 77\% of the \texttt{Unmarried} rows and 94\% of private household workers, but 5\% of craft and repair workers. We train the same model to guess the real Age and Sex of the test rows from the nine other features, assuming that an attacker has labeled data such as our training set.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{figures/8_free_exploration.pdf}
+	\caption{Left: share of correct guesses of the real Age and Sex of the 4,525 test rows. Right: SPD with the real groups for the classifier, the same model without Age and Sex, and the fair classifier of Chapter~3.}
+	\label{fig:8_free_exploration}
+\end{figure}
+
+The other features guess Sex correctly for 79.9\% of the test rows (ROC AUC 0.876), more often than the randomized answer itself (72.9\%) and than always guessing the majority (67.0\%). Combining them with the randomized answer reaches 84.4\% (Figure~\ref{fig:8_free_exploration}). For Age, the other features alone reach 70.3\%, and 76.4\% with the randomized answer. As noted in Chapter~4, local differential privacy protects each answer, not what the rest of the record reveals.
+
+The same proxies limit \emph{fairness through unawareness}. Without Age and Sex, the model loses 0.5 accuracy points, the Younger $-$ Older SPD moves from $-0.232$ to $-0.169$, and the Female $-$ Male SPD from $-0.188$ to $-0.198$. Ignoring Sex does not reduce the Sex gap; the reweighing of Chapter~3, which uses Sex, reaches $-0.082$.
+
+\section{Groups that nobody monitors}
+
+The task protects Age and Sex only. The classifier predicts \texttt{>50K} for 7.8\% of Black people in the test set against 22.3\% of White people, and it recognizes 52.7\% of the Black high earners against 66.5\% of the White ones. The fair classifier narrows this true positive rate gap to 54.5\% against 57.3\%, mostly by lowering the rate of White people, who include more Older men (41\% against 27\%). This untargeted side effect rests on only 55 Black high earners (a margin of about $\pm 13$ points), and the Other and Amer-Indian-Eskimo groups have 2 and 5 high earners in the test set, too few to audit at all.
+
+\section{Conclusions}
+
+The protections of Chapters~3 to~5 hold only for the chosen attributes and for the population left after extraction and cleaning: other features reveal and reproduce Age and Sex, and unmonitored or small groups can be affected unnoticed. A responsible pipeline should report who is excluded, audit proxies and disaggregate its evaluation over every group with enough data. These results come from one split.

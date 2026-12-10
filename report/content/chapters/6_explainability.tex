@@ -4,7 +4,7 @@ We explain the errors of the private classifier ($\varepsilon=1$) on the randomi
 
 \section{Confident errors}
 
-The model outputs a probability $p$ of earning more than 50K, and its confidence in its answer is $\max(p, 1-p)$. On the 4,525 test rows, it makes 601 errors. We call \emph{confident error} an error made with a confidence of at least 0.9. This threshold keeps 55 cases, against only 30 at 0.95, and the conclusions are the same at 0.8 and 0.95 (Table~\ref{tab:6_confident_errors}).
+The model outputs a probability $p$ of earning more than 50K, and its confidence is $\max(p, 1-p)$. It makes 601 errors on the 4,525 test rows. We call \emph{confident error} an error made with a confidence of at least 0.9. This threshold keeps 55 cases, against 30 at 0.95, and the conclusions are the same at 0.8 and 0.95 (Table~\ref{tab:6_confident_errors}).
 
 \begin{table}[H]
 	\centering
@@ -26,11 +26,11 @@ The model outputs a probability $p$ of earning more than 50K, and its confidence
 	\end{tabular}
 \end{table}
 
-Almost all confident errors are false negatives: the model is sure that a person earns at most 50K while they earn more. Most of these people are younger, unmarried and often still live with their parents (\texttt{Own-child}), with no capital gain.
+Almost all are false negatives, mostly younger, unmarried people with no capital gain, often still living with their parents (\texttt{Own-child}).
 
 \section{Explaining the errors with SHAP}
 
-SHAP~\cite{lundberg2017_shap} splits the gap between the prediction for a person and the average prediction among the features, and TreeSHAP computes it exactly for tree models~\cite{lundberg2020_treeshap}. We sum the values of the one-hot columns of each feature to return to the 11 original features. In mean absolute value (in log-odds), \texttt{Relationship} dominates (1.45), ahead of \texttt{Capital Gain} (0.56); Age is sixth (0.18) and Sex last (0.03). For the confident errors, Relationship stays first, Age sixth and Sex last.
+SHAP~\cite{lundberg2017_shap} splits the gap between the prediction for a person and the average prediction among the features, and TreeSHAP computes it exactly for tree models~\cite{lundberg2020_treeshap}. We sum the one-hot columns of each feature to return to the 11 original features. In mean absolute value (log-odds), \texttt{Relationship} dominates (1.45), ahead of \texttt{Capital Gain} (0.56); Age is sixth (0.18) and Sex last (0.03), also for the confident errors.
 
 \begin{figure}[H]
 	\centering
@@ -47,4 +47,4 @@ Using the real Age and Sex, we run two checks. First, 47.3\% of the confident er
 
 \section{Conclusions}
 
-The noise on Age and Sex does not explain the confident errors. They come from atypical people for whom one very informative feature, such as \texttt{Relationship} or \texttt{Capital Gain}, points to the wrong class. The model relies little on Age and Sex, which also explains the small accuracy loss in Chapter~4. SHAP describes the model, not real-world causes, and these results rely on a single split, a single randomization draw and 55 cases.
+The noise on Age and Sex does not explain the confident errors: they come from atypical people for whom one very informative feature points to the wrong class. The model relies little on Age and Sex, which also explains the small accuracy loss in Chapter~4. SHAP describes the model, not real-world causes, and these results rest on one split, one draw and 55 cases.

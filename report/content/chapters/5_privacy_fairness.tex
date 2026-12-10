@@ -4,51 +4,51 @@ We combine the mitigation of Chapter~3 with the randomized response of Chapter~4
 
 \section{Method}
 
-We use the same metric (SPD) and the same mitigation (reweighing on the four Age $\times$ Sex groups)~\cite{kamiran2012_reweighing} as in Chapter~3, but the weights are computed from the randomized Age and Sex ($\varepsilon=1$ per attribute). The resulting model, the \emph{private+fair classifier}, makes predictions on the randomized test data, just as it would in practice. An auditor who knows the real values then measures the SPD on the same 4,525 individuals. We compare this model to the fair classifier (Chapter~3) and to the private classifier without correction (Chapter~4).
+We use the same metric (SPD) and the same mitigation (reweighing on the four Age $\times$ Sex groups)~\cite{kamiran2012_reweighing} as in Chapter~3, but the weights are computed from the randomized Age and Sex ($\varepsilon=1$ per attribute). The resulting \emph{private+fair classifier} predicts on the randomized test data, as it would in practice. An auditor who knows the real values then measures the SPD on the same 4,525 test rows. We compare it with the fair classifier (Chapter~3) and with the private classifier without mitigation (Chapter~4). Because randomized response is random, we repeat the experiment over 10 randomization draws and report means.
 
 \section{Results}
 
 \begin{table}[H]
 	\centering
 	\small
-	\caption{Group fairness and performance on the 4,525 test rows. \enquote{Real} groups people by their real Age and Sex (the auditor), \enquote{reported} by their randomized answers.}
+	\caption{Group fairness and performance on the 4,525 test rows, as means over 10 randomization draws. \enquote{Real} groups people by their real Age and Sex (the auditor), \enquote{reported} by their randomized answers. Standard deviations are at most 0.006 with real groups, 0.014 with reported groups and 0.004 for the performance measures.}
 	\label{tab:5_privacy_fairness}
-	\begin{tabular}{lrrrr}
+	\begin{tabular}{lrrrrr}
 		\toprule
-		& & & \multicolumn{2}{c}{Private+fair, groups} \\
-		\cmidrule(lr){4-5}
-		Measure & Fair & Private & Real & Reported \\
+		& & \multicolumn{2}{c}{Private} & \multicolumn{2}{c}{Private+fair} \\
+		\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+		Measure & Fair & Real & Reported & Real & Reported \\
 		\midrule
-		SPD, Younger $-$ Older & $-0.103$ & $-0.177$ & $-0.160$ & $-0.049$ \\
-		SPD, Female $-$ Male & $-0.082$ & $-0.192$ & $-0.182$ & $-0.054$ \\
-		SPD, Younger F.\ $-$ Older M. & $-0.167$ & $-0.317$ & $-0.297$ & $-0.105$ \\
+		SPD, Younger $-$ Older & $-0.103$ & $-0.181$ & $-0.109$ & $-0.155$ & $-0.055$ \\
+		SPD, Female $-$ Male & $-0.082$ & $-0.195$ & $-0.083$ & $-0.178$ & $-0.040$ \\
+		SPD, Younger F.\ $-$ Older M. & $-0.167$ & $-0.323$ & $-0.185$ & $-0.289$ & $-0.094$ \\
 		\midrule
-		Accuracy & 0.8579 & 0.8672 & 0.8643 & -- \\
-		F1 & 0.6694 & 0.7078 & 0.7019 & -- \\
-		Positive prediction rate & 18.1\% & 20.6\% & 20.6\% & -- \\
+		Accuracy & 0.858 & \multicolumn{2}{c}{0.869} & \multicolumn{2}{c}{0.867} \\
+		F1 & 0.669 & \multicolumn{2}{c}{0.714} & \multicolumn{2}{c}{0.705} \\
+		Positive prediction rate & 18.1\% & \multicolumn{2}{c}{20.7\%} & \multicolumn{2}{c}{20.1\%} \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-As measured by the auditor, the private+fair classifier remains nearly as unfair as the private classifier: the Female $-$ Male gap only shrinks from $-0.192$ to $-0.182$, compared to $-0.082$ for the fair classifier (Table~\ref{tab:5_privacy_fairness}). Its accuracy drops only slightly (0.29 points), and it predicts \enquote{>50K} just as often as the private classifier: its decisions have changed very little.
+As measured by the auditor, the private+fair classifier remains nearly as unfair as the private classifier: the Female $-$ Male SPD only shrinks from $-0.195$ to $-0.178$, against $-0.082$ for the fair classifier (Table~\ref{tab:5_privacy_fairness}). This difference is about 20 times the standard deviation across draws. The private+fair classifier also keeps the accuracy and positive rate of the private classifier: its decisions barely change.
 
 \section{Why the correction fails}
 
-The randomization mixes up the groups. In the training set, 14.9\% of the people who report being young women earn more than 50K, compared to 6.1\% of actual young women. Among older men, the figure is 33.7\% for reported older men versus 43.3\% for actual older men. The differences between groups therefore appear smaller, and the weights move towards 1, which means no mitigation: a young woman earning more than 50K receives a weight of 1.67 instead of 4.08.
+The randomization mixes up the groups. In the first draw, 14.9\% of the training rows that report being young women earn more than 50K, against 6.1\% of the actual young women; among older men, the figures are 33.7\% and 43.3\%. The differences between groups therefore look smaller, and the weights move towards 1, which means no mitigation: a young woman earning more than 50K receives a weight of 1.67 instead of 4.08.
 
-The same mixing also distorts the measurement. Computed with the reported groups, the Female $-$ Male SPD of the private+fair classifier is $-0.054$: the model would look fairer than the fair classifier. Without access to the real values, one would mistakenly conclude that the gap has been corrected.
+The same mixing hides the gaps from anyone without the real values. With the reported groups, the private+fair classifier would look fairer than the fair classifier ($-0.040$ against $-0.082$ for Female $-$ Male). Even the private classifier, without any mitigation, shows $-0.083$ instead of $-0.195$: the randomization alone hides more than half of the gap.
 
 \section{Effect of the privacy budget \texorpdfstring{$\varepsilon$}{epsilon}}
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.87\textwidth]{figures/5_privacy_fairness.pdf}
-	\caption{SPD of the private+fair classifier measured with the real Age and Sex, for several privacy budgets $\varepsilon$ per attribute (solid lines), compared with the fair classifier (dashed lines). One draw per budget.}
+	\caption{SPD of the private+fair classifier measured with the real Age and Sex for several privacy budgets $\varepsilon$ per attribute (solid lines, mean $\pm$ standard deviation over 10 draws), compared with the fair classifier (dashed lines).}
 	\label{fig:5_privacy_fairness}
 \end{figure}
 
-As $\varepsilon$ increases, fewer answers are flipped, and the private+fair classifier approaches the fair classifier (Figure~\ref{fig:5_privacy_fairness}): at $\varepsilon=5$, the Female $-$ Male SPD is $-0.097$. At $\varepsilon=0.5$, the correction has almost no effect. More privacy leaves less room to correct the gaps.
+As $\varepsilon$ increases, fewer answers are flipped and the private+fair classifier moves towards the fair classifier (Figure~\ref{fig:5_privacy_fairness}): the Female $-$ Male SPD goes from $-0.191$ at $\varepsilon=0.5$ to $-0.095$ at $\varepsilon=5$. The standard deviations stay below 0.008, so the trend does not depend on the draw. More privacy leaves less room to correct the gaps.
 
 \section{Conclusion}
 
-Local differential privacy makes discrimination both harder to correct and harder to detect, since both the mitigation and the audit need the attributes that randomization protects. Two directions are possible: choose a larger $\varepsilon$, at the cost of weaker protection, or account for the known flip probability when computing the weights, as for the count estimates in Chapter~4. These results rely on a single split and a single draw per value of $\varepsilon$.
+Local differential privacy makes discrimination both harder to correct and harder to detect, since both the mitigation and the audit need the attributes that randomization protects. Two directions are possible: choose a larger $\varepsilon$, at the cost of weaker protection, or account for the known flip probability when computing the weights, as for the count estimates in Chapter~4. These results rely on a single train/test split.

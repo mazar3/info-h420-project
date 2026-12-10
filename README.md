@@ -19,6 +19,8 @@ Then open the notebooks with `jupyter lab` or VS Code, using the `.venv` kernel.
 
 Section 2 also runs the Green Software Foundation Impact Framework with `npx -p @grnsft/if@1.1.1 if-run`, so it needs Node.js.
 
+Section 7 calls a local LLM through [Ollama](https://ollama.com). Install it, run `ollama pull llama3.1`, and keep Ollama running while you use the notebook: it serves an OpenAI-compatible API at `http://localhost:11434/v1`. The notebook uses temperature 0, but the wording of the answers can still differ slightly between machines.
+
 ## Shared base
 
 `notebooks/common.py` gives every part the same data, split, classifier and privacy mechanism, so the parts can be done in parallel:

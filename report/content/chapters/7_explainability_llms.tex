@@ -4,13 +4,13 @@ We build a natural language interface on top of the SHAP explanations of Chapter
 
 \section{Interface}
 
-The function \texttt{explain\_in\_words(person)} works in two steps. First, it turns the SHAP values of a person into a short fact sheet: the prediction and its probability, the probability for the average person (12\%), the five features with the largest SHAP values and their direction, and the total of the other features. Second, it sends this fact sheet to a local LLM, together with a system prompt that sets the rules, and returns the answer. Giving the LLM only these facts, rather than the model or the data, limits what it can invent. The system prompt also defines ambiguous values, such as \texttt{Own-child}, which means that the person lives in their parents' household.
+The function \texttt{explain\_in\_words(person)} turns the SHAP values of a person into a short fact sheet (the prediction and its probability, the probability for the average person, and the five features with the largest SHAP values and their direction), then sends it to a local LLM with a system prompt that sets the rules. Giving the LLM only these facts limits what it can invent. The prompt also defines ambiguous values, such as \texttt{Own-child} (the person lives in their parents' household).
 
-We use Llama~3.1 with 8 billion parameters~\cite{llama3_2024}, run with Ollama~\cite{ollama}. Like LM Studio~\cite{lmstudio}, Ollama runs the model on the laptop and exposes an OpenAI-compatible API, so the code works with both by changing one URL. Running locally keeps the personal data on the machine. We set the temperature to 0, so that the model always picks the most likely word: answers are reproducible and less prone to invention.
+We use Llama~3.1 with 8 billion parameters~\cite{llama3_2024}, run with Ollama~\cite{ollama}. Like LM Studio~\cite{lmstudio}, Ollama runs the model on the laptop, which keeps the personal data on the machine, and exposes an OpenAI-compatible API, so the code works with both. A temperature of 0 makes the model pick the most likely word, for reproducible answers with less invention.
 
 \section{Two prompts}
 
-The first prompt (v1) asks for 3 to 4 short sentences using only the given facts, with the two or three strongest reasons and their direction, and a reminder that these are the reasons of the model. Its answers were fluent but broke several rules (Table~\ref{tab:7_evaluation}). The second prompt (v2) adds explicit rules: give both probabilities in the first sentence, cite the strongest reason that pushes against the prediction, describe each reason without explaining why it affects income, and write one paragraph. For the false negative of Chapter~6, v2 answers:
+The first prompt (v1) asks for 3 to 4 sentences using only the facts, with the strongest reasons and their direction. Its answers were fluent but broke several rules (Table~\ref{tab:7_evaluation}). The second prompt (v2) adds rules: give both probabilities first, cite the strongest reason against the prediction, describe reasons without explaining why they affect income, and write one paragraph. For the false negative of Chapter~6, v2 answers:
 
 \begin{quote}\small
 The model predicts that you will earn 50K or less, with a 1\% chance of earning more than 50K, which is much lower than the average person's 12\% chance. The strongest reasons pushing towards this prediction are that you live in your parents' household (Own-child) and have no capital gain from investments. However, there are also two reasons pushing against this prediction: you work in a protective service occupation and have a workclass of Local-gov. These are the reasons of the model, not facts about you.
@@ -18,7 +18,7 @@ The model predicts that you will earn 50K or less, with a 1\% chance of earning 
 
 \section{Evaluation}
 
-We generated an explanation with each prompt for three people: the false negative and the false positive of Chapter~6, and a correct prediction at 75\%. We read the six texts against their fact sheets, and an automatic check verifies that every number in a text appears in its fact sheet.
+We generated explanations with both prompts for three people: the two errors of Chapter~6 and a correct prediction at 75\%. We read the six texts against their fact sheets, and an automatic check verifies that every number in a text appears in its fact sheet.
 
 \begin{table}[H]
 	\centering
@@ -40,8 +40,8 @@ We generated an explanation with each prompt for three people: the false negativ
 	\end{tabular}
 \end{table}
 
-With v1, the LLM added a plausible justification in every text, such as \enquote{you are married, which suggests that you have a stable family situation}, which SHAP does not say. For the false negative, it also left out the second strongest reason, which pushes against the prediction. Prompt v2 fixes most problems, but not all: for the correct prediction, it still explains that being younger \enquote{may indicate you are still in the early stages of your career}, and it twice gives two opposing reasons instead of one. No text contains an invented number.
+With v1, every text adds a plausible justification that SHAP does not give, such as \enquote{you are married, which suggests that you have a stable family situation}, and the false negative omits the second strongest reason, which goes against the prediction. Prompt v2 fixes most problems but not all: one text still explains that being younger \enquote{may indicate you are still in the early stages of your career}, and two give two opposing reasons instead of one. No text contains an invented number.
 
 \section{Conclusions}
 
-A small local LLM makes SHAP explanations readable for a non-expert, without sending personal data outside the machine. But a fluent text is not necessarily a faithful one: the LLM tends to turn correlations into causal stories and to drop reasons that go against the prediction. Restricting its input to a fact sheet and its output with explicit rules reduces these problems without removing them, so generated explanations should be shown together with the underlying facts and checked. This evaluation covers three people, one model and one run per prompt.
+A small local LLM makes SHAP explanations readable without sending personal data outside the machine. But a fluent text is not necessarily faithful: the LLM tends to turn correlations into causal stories and to drop reasons against the prediction. A fact sheet and explicit rules reduce these problems without removing them, so generated explanations should be shown with the underlying facts and checked. This evaluation covers three people, one model and one run per prompt.
